@@ -1,0 +1,478 @@
+2026-11-28 20:32:45,839 | Inicio extracción BCRP | autor=Leonny Yuveli Silva Bacilio (2024200528) | periodo=2010-01-01 a 2025-12-31
+2026-11-28 20:32:45,840 | === EXTRACCIÓN DE SERIES DIARIAS ===
+2026-11-28 20:32:47,067 | API BCRP | serie=PD12301MD | tramo=2010-1-1/2010-12-31 | HTTP=200 | filas=261
+2026-11-28 20:32:48,568 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:49,270 | API BCRP | serie=PD12301MD | tramo=2011-1-1/2011-12-31 | HTTP=200 | filas=260
+2026-11-28 20:32:50,772 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:51,184 | API BCRP | serie=PD12301MD | tramo=2012-1-1/2012-12-31 | HTTP=200 | filas=261
+2026-11-28 20:32:52,685 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:53,090 | API BCRP | serie=PD12301MD | tramo=2013-1-1/2013-12-31 | HTTP=200 | filas=261
+2026-11-28 20:32:54,591 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:54,996 | API BCRP | serie=PD12301MD | tramo=2014-1-1/2014-12-31 | HTTP=200 | filas=261
+2026-11-28 20:32:56,497 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:56,907 | API BCRP | serie=PD12301MD | tramo=2015-1-1/2015-12-31 | HTTP=200 | filas=261
+2026-11-28 20:32:58,409 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:32:58,816 | API BCRP | serie=PD12301MD | tramo=2016-1-1/2016-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:00,318 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:00,722 | API BCRP | serie=PD12301MD | tramo=2017-1-1/2017-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:02,224 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:02,629 | API BCRP | serie=PD12301MD | tramo=2018-1-1/2018-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:04,131 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:04,535 | API BCRP | serie=PD12301MD | tramo=2019-1-1/2019-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:06,036 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:06,442 | API BCRP | serie=PD12301MD | tramo=2020-1-1/2020-12-31 | HTTP=200 | filas=262
+2026-11-28 20:33:07,943 | Procesada tasa_referencia_d (PD12301MD, diaria): 262 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:08,352 | API BCRP | serie=PD12301MD | tramo=2021-1-1/2021-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:09,856 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:10,263 | API BCRP | serie=PD12301MD | tramo=2022-1-1/2022-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:11,764 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:12,168 | API BCRP | serie=PD12301MD | tramo=2023-1-1/2023-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:13,669 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:14,074 | API BCRP | serie=PD12301MD | tramo=2024-1-1/2024-12-31 | HTTP=200 | filas=262
+2026-11-28 20:33:15,575 | Procesada tasa_referencia_d (PD12301MD, diaria): 262 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:15,980 | API BCRP | serie=PD12301MD | tramo=2025-1-1/2025-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:17,482 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:18,187 | API BCRP | serie=PD31893DD | tramo=2010-1-1/2010-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:19,688 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:20,389 | API BCRP | serie=PD31893DD | tramo=2011-1-1/2011-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:21,890 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:22,299 | API BCRP | serie=PD31893DD | tramo=2012-1-1/2012-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:23,801 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:24,205 | API BCRP | serie=PD31893DD | tramo=2013-1-1/2013-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:25,706 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:26,144 | API BCRP | serie=PD31893DD | tramo=2014-1-1/2014-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:27,645 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:28,054 | API BCRP | serie=PD31893DD | tramo=2015-1-1/2015-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:29,556 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:29,960 | API BCRP | serie=PD31893DD | tramo=2016-1-1/2016-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:31,461 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:31,867 | API BCRP | serie=PD31893DD | tramo=2017-1-1/2017-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:33,368 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:33,776 | API BCRP | serie=PD31893DD | tramo=2018-1-1/2018-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:35,278 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:35,686 | API BCRP | serie=PD31893DD | tramo=2019-1-1/2019-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:37,187 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:37,597 | API BCRP | serie=PD31893DD | tramo=2020-1-1/2020-12-31 | HTTP=200 | filas=262
+2026-11-28 20:33:39,098 | Procesada bono_10y_d (PD31893DD, diaria): 262 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:39,804 | API BCRP | serie=PD31893DD | tramo=2021-1-1/2021-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:41,305 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:41,711 | API BCRP | serie=PD31893DD | tramo=2022-1-1/2022-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:43,213 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:43,619 | API BCRP | serie=PD31893DD | tramo=2023-1-1/2023-12-31 | HTTP=200 | filas=260
+2026-11-28 20:33:45,120 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:45,525 | API BCRP | serie=PD31893DD | tramo=2024-1-1/2024-12-31 | HTTP=200 | filas=262
+2026-11-28 20:33:47,026 | Procesada bono_10y_d (PD31893DD, diaria): 262 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:47,433 | API BCRP | serie=PD31893DD | tramo=2025-1-1/2025-12-31 | HTTP=200 | filas=261
+2026-11-28 20:33:48,934 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:48,935 | === EXTRACCIÓN DE SERIES MENSUALES ===
+2026-11-28 20:33:49,334 | API BCRP | serie=PD04722MM | tramo=2010-1/2025-12 | HTTP=200 | filas=192
+2026-11-28 20:33:50,835 | Procesada tasa_referencia_m (PD04722MM, mensual): 192 filas | serie_oficial='Tasas de interés del Banco Central de Reserva - Tasa de Referencia de la Política Monetaria'
+2026-11-28 20:33:51,234 | API BCRP | serie=PD31895MM | tramo=2010-1/2025-12 | HTTP=200 | filas=192
+2026-11-28 20:33:52,735 | Procesada bono_10y_m (PD31895MM, mensual): 192 filas | serie_oficial='Tasas de interés de bonos del gobierno peruano - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-28 20:33:52,768 | Extracción BCRP finalizada | total_filas=8732 | archivo=datos_crudos_bcrp_2024200528.csv
+2026-11-28 20:57:08,831 | Inicio 02_scraping_web | modo=diagnostico | 2010-01-01 a 2025-12-31
+2026-11-28 20:57:12,551 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-28 20:57:12,558 | Incidencia registrada en incidencias_fuente.md
+2026-11-28 21:12:42,648 | Inicio 02_scraping_web | modo=probar | 2010-01-01 a 2025-12-31
+2026-11-28 21:12:46,377 | Sin robots.txt válido (HTTP 404) | https://intranet2.sbs.gob.pe
+2026-11-28 21:12:49,399 | No se pudo leer B-220512_201901_2024200528.xls: ImportError
+2026-11-28 21:12:49,401 | B-220512 2019-01 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:16:42,795 | Inicio 02_scraping_web | modo=descargar_todo | 2010-01-01 a 2025-12-31
+2026-11-28 21:16:45,921 | Sin robots.txt válido (HTTP 404) | https://intranet2.sbs.gob.pe
+2026-11-28 21:16:48,521 | No se pudo leer B-220512_201001_2024200528.xls: ImportError
+2026-11-28 21:16:48,521 | B-220512 2010-01 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:16:50,848 | No se pudo leer B-220512_201002_2024200528.xls: ImportError
+2026-11-28 21:16:50,848 | B-220512 2010-02 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:16:53,176 | No se pudo leer B-220512_201003_2024200528.xls: ImportError
+2026-11-28 21:16:53,177 | B-220512 2010-03 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:16:55,507 | No se pudo leer B-220512_201004_2024200528.xls: ImportError
+2026-11-28 21:16:55,507 | B-220512 2010-04 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:16:57,841 | No se pudo leer B-220512_201005_2024200528.xls: ImportError
+2026-11-28 21:16:57,841 | B-220512 2010-05 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:17:00,164 | No se pudo leer B-220512_201006_2024200528.xls: ImportError
+2026-11-28 21:17:00,165 | B-220512 2010-06 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:17:02,487 | No se pudo leer B-220512_201007_2024200528.xls: ImportError
+2026-11-28 21:17:02,488 | B-220512 2010-07 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:17:04,815 | No se pudo leer B-220512_201008_2024200528.xls: ImportError
+2026-11-28 21:17:04,816 | B-220512 2010-08 | filas=-1 | HTTP 200 | 32768 bytes | ok
+2026-11-28 21:17:07,135 | No se pudo leer B-220512_201009_2024200528.xls: ImportError
+2026-11-28 21:17:07,136 | B-220512 2010-09 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:09,462 | No se pudo leer B-220512_201010_2024200528.xls: ImportError
+2026-11-28 21:17:09,463 | B-220512 2010-10 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:11,805 | No se pudo leer B-220512_201011_2024200528.xls: ImportError
+2026-11-28 21:17:11,806 | B-220512 2010-11 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:14,132 | No se pudo leer B-220512_201012_2024200528.xls: ImportError
+2026-11-28 21:17:14,133 | B-220512 2010-12 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:16,457 | No se pudo leer B-220512_201101_2024200528.xls: ImportError
+2026-11-28 21:17:16,458 | B-220512 2011-01 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:18,802 | No se pudo leer B-220512_201102_2024200528.xls: ImportError
+2026-11-28 21:17:18,803 | B-220512 2011-02 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:21,132 | No se pudo leer B-220512_201103_2024200528.xls: ImportError
+2026-11-28 21:17:21,133 | B-220512 2011-03 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:23,456 | No se pudo leer B-220512_201104_2024200528.xls: ImportError
+2026-11-28 21:17:23,457 | B-220512 2011-04 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:25,785 | No se pudo leer B-220512_201105_2024200528.xls: ImportError
+2026-11-28 21:17:25,785 | B-220512 2011-05 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:28,107 | No se pudo leer B-220512_201106_2024200528.xls: ImportError
+2026-11-28 21:17:28,108 | B-220512 2011-06 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:30,430 | No se pudo leer B-220512_201107_2024200528.xls: ImportError
+2026-11-28 21:17:30,430 | B-220512 2011-07 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:32,757 | No se pudo leer B-220512_201108_2024200528.xls: ImportError
+2026-11-28 21:17:32,758 | B-220512 2011-08 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:35,082 | No se pudo leer B-220512_201109_2024200528.xls: ImportError
+2026-11-28 21:17:35,083 | B-220512 2011-09 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:37,418 | No se pudo leer B-220512_201110_2024200528.xls: ImportError
+2026-11-28 21:17:37,419 | B-220512 2011-10 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:39,745 | No se pudo leer B-220512_201111_2024200528.xls: ImportError
+2026-11-28 21:17:39,745 | B-220512 2011-11 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:42,069 | No se pudo leer B-220512_201112_2024200528.xls: ImportError
+2026-11-28 21:17:42,070 | B-220512 2011-12 | filas=-1 | HTTP 200 | 26112 bytes | ok
+2026-11-28 21:17:44,391 | No se pudo leer B-220512_201201_2024200528.xls: ImportError
+2026-11-28 21:17:44,392 | B-220512 2012-01 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:46,720 | No se pudo leer B-220512_201202_2024200528.xls: ImportError
+2026-11-28 21:17:46,721 | B-220512 2012-02 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:49,048 | No se pudo leer B-220512_201203_2024200528.xls: ImportError
+2026-11-28 21:17:49,048 | B-220512 2012-03 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:51,383 | No se pudo leer B-220512_201204_2024200528.xls: ImportError
+2026-11-28 21:17:51,384 | B-220512 2012-04 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:53,706 | No se pudo leer B-220512_201205_2024200528.xls: ImportError
+2026-11-28 21:17:53,706 | B-220512 2012-05 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:56,035 | No se pudo leer B-220512_201206_2024200528.xls: ImportError
+2026-11-28 21:17:56,035 | B-220512 2012-06 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:17:58,379 | No se pudo leer B-220512_201207_2024200528.xls: ImportError
+2026-11-28 21:17:58,380 | B-220512 2012-07 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:18:00,707 | No se pudo leer B-220512_201208_2024200528.xls: ImportError
+2026-11-28 21:18:00,708 | B-220512 2012-08 | filas=-1 | HTTP 200 | 31744 bytes | ok
+2026-11-28 21:18:03,039 | No se pudo leer B-220512_201209_2024200528.xls: ImportError
+2026-11-28 21:18:03,039 | B-220512 2012-09 | filas=-1 | HTTP 200 | 31744 bytes | ok
+2026-11-28 21:18:05,377 | No se pudo leer B-220512_201210_2024200528.xls: ImportError
+2026-11-28 21:18:05,378 | B-220512 2012-10 | filas=-1 | HTTP 200 | 31744 bytes | ok
+2026-11-28 21:18:07,704 | No se pudo leer B-220512_201211_2024200528.xls: ImportError
+2026-11-28 21:18:07,705 | B-220512 2012-11 | filas=-1 | HTTP 200 | 31744 bytes | ok
+2026-11-28 21:18:10,036 | No se pudo leer B-220512_201212_2024200528.xls: ImportError
+2026-11-28 21:18:10,039 | B-220512 2012-12 | filas=-1 | HTTP 200 | 31744 bytes | ok
+2026-11-28 21:18:12,372 | No se pudo leer B-220512_201301_2024200528.xls: ImportError
+2026-11-28 21:18:12,373 | B-220512 2013-01 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:18:14,698 | No se pudo leer B-220512_201302_2024200528.xls: ImportError
+2026-11-28 21:18:14,699 | B-220512 2013-02 | filas=-1 | HTTP 200 | 31232 bytes | ok
+2026-11-28 21:18:17,040 | No se pudo leer B-220512_201303_2024200528.xls: ImportError
+2026-11-28 21:18:17,041 | B-220512 2013-03 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:18:19,364 | No se pudo leer B-220512_201304_2024200528.xls: ImportError
+2026-11-28 21:18:19,364 | B-220512 2013-04 | filas=-1 | HTTP 200 | 38400 bytes | ok
+2026-11-28 21:18:21,702 | No se pudo leer B-220512_201305_2024200528.xls: ImportError
+2026-11-28 21:18:21,704 | B-220512 2013-05 | filas=-1 | HTTP 200 | 38400 bytes | ok
+2026-11-28 21:18:24,033 | No se pudo leer B-220512_201306_2024200528.xls: ImportError
+2026-11-28 21:18:24,034 | B-220512 2013-06 | filas=-1 | HTTP 200 | 38400 bytes | ok
+2026-11-28 21:18:26,368 | No se pudo leer B-220512_201307_2024200528.xls: ImportError
+2026-11-28 21:18:26,369 | B-220512 2013-07 | filas=-1 | HTTP 200 | 38400 bytes | ok
+2026-11-28 21:18:28,698 | No se pudo leer B-220512_201308_2024200528.xls: ImportError
+2026-11-28 21:18:28,699 | B-220512 2013-08 | filas=-1 | HTTP 200 | 38400 bytes | ok
+2026-11-28 21:18:31,015 | No se pudo leer B-220512_201309_2024200528.xlsx: ImportError
+2026-11-28 21:18:31,016 | B-220512 2013-09 | filas=-1 | HTTP 200 | 14381 bytes | ok
+2026-11-28 21:18:33,335 | No se pudo leer B-220512_201310_2024200528.xlsx: ImportError
+2026-11-28 21:18:33,336 | B-220512 2013-10 | filas=-1 | HTTP 200 | 14383 bytes | ok
+2026-11-28 21:18:35,649 | No se pudo leer B-220512_201311_2024200528.xlsx: ImportError
+2026-11-28 21:18:35,650 | B-220512 2013-11 | filas=-1 | HTTP 200 | 14380 bytes | ok
+2026-11-28 21:18:37,979 | No se pudo leer B-220512_201312_2024200528.xls: ImportError
+2026-11-28 21:18:37,980 | B-220512 2013-12 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:18:40,294 | No se pudo leer B-220512_201401_2024200528.xlsx: ImportError
+2026-11-28 21:18:40,295 | B-220512 2014-01 | filas=-1 | HTTP 200 | 14391 bytes | ok
+2026-11-28 21:18:42,614 | No se pudo leer B-220512_201402_2024200528.xlsx: ImportError
+2026-11-28 21:18:42,615 | B-220512 2014-02 | filas=-1 | HTTP 200 | 14415 bytes | ok
+2026-11-28 21:18:44,952 | No se pudo leer B-220512_201403_2024200528.xlsx: ImportError
+2026-11-28 21:18:44,954 | B-220512 2014-03 | filas=-1 | HTTP 200 | 14427 bytes | ok
+2026-11-28 21:18:47,272 | No se pudo leer B-220512_201404_2024200528.xlsx: ImportError
+2026-11-28 21:18:47,273 | B-220512 2014-04 | filas=-1 | HTTP 200 | 14359 bytes | ok
+2026-11-28 21:18:49,588 | No se pudo leer B-220512_201405_2024200528.xlsx: ImportError
+2026-11-28 21:18:49,589 | B-220512 2014-05 | filas=-1 | HTTP 200 | 14360 bytes | ok
+2026-11-28 21:18:51,907 | No se pudo leer B-220512_201406_2024200528.xlsx: ImportError
+2026-11-28 21:18:51,908 | B-220512 2014-06 | filas=-1 | HTTP 200 | 14374 bytes | ok
+2026-11-28 21:18:54,228 | No se pudo leer B-220512_201407_2024200528.xlsx: ImportError
+2026-11-28 21:18:54,229 | B-220512 2014-07 | filas=-1 | HTTP 200 | 14401 bytes | ok
+2026-11-28 21:18:56,550 | No se pudo leer B-220512_201408_2024200528.xlsx: ImportError
+2026-11-28 21:18:56,552 | B-220512 2014-08 | filas=-1 | HTTP 200 | 14399 bytes | ok
+2026-11-28 21:18:58,888 | No se pudo leer B-220512_201409_2024200528.xls: ImportError
+2026-11-28 21:18:58,888 | B-220512 2014-09 | filas=-1 | HTTP 200 | 43520 bytes | ok
+2026-11-28 21:19:01,205 | No se pudo leer B-220512_201410_2024200528.xlsx: ImportError
+2026-11-28 21:19:01,206 | B-220512 2014-10 | filas=-1 | HTTP 200 | 14357 bytes | ok
+2026-11-28 21:19:03,517 | No se pudo leer B-220512_201411_2024200528.xlsx: ImportError
+2026-11-28 21:19:03,518 | B-220512 2014-11 | filas=-1 | HTTP 200 | 14369 bytes | ok
+2026-11-28 21:19:05,850 | No se pudo leer B-220512_201412_2024200528.xls: ImportError
+2026-11-28 21:19:05,851 | B-220512 2014-12 | filas=-1 | HTTP 200 | 43520 bytes | ok
+2026-11-28 21:19:08,181 | No se pudo leer B-220512_201501_2024200528.xlsx: ImportError
+2026-11-28 21:19:08,182 | B-220512 2015-01 | filas=-1 | HTTP 200 | 20534 bytes | ok
+2026-11-28 21:19:10,502 | No se pudo leer B-220512_201502_2024200528.xlsx: ImportError
+2026-11-28 21:19:10,503 | B-220512 2015-02 | filas=-1 | HTTP 200 | 20532 bytes | ok
+2026-11-28 21:19:12,825 | No se pudo leer B-220512_201503_2024200528.xlsx: ImportError
+2026-11-28 21:19:12,826 | B-220512 2015-03 | filas=-1 | HTTP 200 | 20514 bytes | ok
+2026-11-28 21:19:15,143 | No se pudo leer B-220512_201504_2024200528.xlsx: ImportError
+2026-11-28 21:19:15,144 | B-220512 2015-04 | filas=-1 | HTTP 200 | 20445 bytes | ok
+2026-11-28 21:19:17,460 | No se pudo leer B-220512_201505_2024200528.xlsx: ImportError
+2026-11-28 21:19:17,460 | B-220512 2015-05 | filas=-1 | HTTP 200 | 21557 bytes | ok
+2026-11-28 21:19:19,782 | No se pudo leer B-220512_201506_2024200528.xlsx: ImportError
+2026-11-28 21:19:19,783 | B-220512 2015-06 | filas=-1 | HTTP 200 | 21564 bytes | ok
+2026-11-28 21:19:22,109 | No se pudo leer B-220512_201507_2024200528.xlsx: ImportError
+2026-11-28 21:19:22,110 | B-220512 2015-07 | filas=-1 | HTTP 200 | 21531 bytes | ok
+2026-11-28 21:19:24,437 | No se pudo leer B-220512_201508_2024200528.xls: ImportError
+2026-11-28 21:19:24,438 | B-220512 2015-08 | filas=-1 | HTTP 200 | 43520 bytes | ok
+2026-11-28 21:19:26,767 | No se pudo leer B-220512_201509_2024200528.xlsx: ImportError
+2026-11-28 21:19:26,768 | B-220512 2015-09 | filas=-1 | HTTP 200 | 21557 bytes | ok
+2026-11-28 21:19:29,107 | No se pudo leer B-220512_201510_2024200528.xls: ImportError
+2026-11-28 21:19:29,108 | B-220512 2015-10 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:19:31,445 | No se pudo leer B-220512_201511_2024200528.xls: ImportError
+2026-11-28 21:19:31,447 | B-220512 2015-11 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:33,773 | No se pudo leer B-220512_201512_2024200528.xls: ImportError
+2026-11-28 21:19:33,774 | B-220512 2015-12 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:36,107 | No se pudo leer B-220512_201601_2024200528.xls: ImportError
+2026-11-28 21:19:36,107 | B-220512 2016-01 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:38,442 | No se pudo leer B-220512_201602_2024200528.xls: ImportError
+2026-11-28 21:19:38,443 | B-220512 2016-02 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:40,775 | No se pudo leer B-220512_201603_2024200528.xls: ImportError
+2026-11-28 21:19:40,776 | B-220512 2016-03 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:43,109 | No se pudo leer B-220512_201604_2024200528.xls: ImportError
+2026-11-28 21:19:43,110 | B-220512 2016-04 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:45,447 | No se pudo leer B-220512_201605_2024200528.xls: ImportError
+2026-11-28 21:19:45,448 | B-220512 2016-05 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:47,777 | No se pudo leer B-220512_201606_2024200528.xls: ImportError
+2026-11-28 21:19:47,779 | B-220512 2016-06 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:50,110 | No se pudo leer B-220512_201607_2024200528.xls: ImportError
+2026-11-28 21:19:50,111 | B-220512 2016-07 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:19:52,462 | No se pudo leer B-220512_201608_2024200528.xls: ImportError
+2026-11-28 21:19:52,463 | B-220512 2016-08 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:54,791 | No se pudo leer B-220512_201609_2024200528.xls: ImportError
+2026-11-28 21:19:54,792 | B-220512 2016-09 | filas=-1 | HTTP 200 | 40448 bytes | ok
+2026-11-28 21:19:57,128 | No se pudo leer B-220512_201610_2024200528.xls: ImportError
+2026-11-28 21:19:57,128 | B-220512 2016-10 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:19:59,460 | No se pudo leer B-220512_201611_2024200528.xls: ImportError
+2026-11-28 21:19:59,460 | B-220512 2016-11 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:01,792 | No se pudo leer B-220512_201612_2024200528.xls: ImportError
+2026-11-28 21:20:01,793 | B-220512 2016-12 | filas=-1 | HTTP 200 | 40448 bytes | ok
+2026-11-28 21:20:04,135 | No se pudo leer B-220512_201701_2024200528.xls: ImportError
+2026-11-28 21:20:04,136 | B-220512 2017-01 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:06,475 | No se pudo leer B-220512_201702_2024200528.xls: ImportError
+2026-11-28 21:20:06,476 | B-220512 2017-02 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:08,806 | No se pudo leer B-220512_201703_2024200528.xls: ImportError
+2026-11-28 21:20:08,807 | B-220512 2017-03 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:11,141 | No se pudo leer B-220512_201704_2024200528.xls: ImportError
+2026-11-28 21:20:11,142 | B-220512 2017-04 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:13,478 | No se pudo leer B-220512_201705_2024200528.xls: ImportError
+2026-11-28 21:20:13,479 | B-220512 2017-05 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:15,820 | No se pudo leer B-220512_201706_2024200528.xls: ImportError
+2026-11-28 21:20:15,821 | B-220512 2017-06 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:18,155 | No se pudo leer B-220512_201707_2024200528.xls: ImportError
+2026-11-28 21:20:18,156 | B-220512 2017-07 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:20,489 | No se pudo leer B-220512_201708_2024200528.xls: ImportError
+2026-11-28 21:20:20,490 | B-220512 2017-08 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:22,817 | No se pudo leer B-220512_201709_2024200528.xls: ImportError
+2026-11-28 21:20:22,818 | B-220512 2017-09 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:20:25,189 | No se pudo leer B-220512_201710_2024200528.xls: ImportError
+2026-11-28 21:20:25,190 | B-220512 2017-10 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:27,522 | No se pudo leer B-220512_201711_2024200528.xls: ImportError
+2026-11-28 21:20:27,523 | B-220512 2017-11 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:29,861 | No se pudo leer B-220512_201712_2024200528.xls: ImportError
+2026-11-28 21:20:29,862 | B-220512 2017-12 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:32,197 | No se pudo leer B-220512_201801_2024200528.xls: ImportError
+2026-11-28 21:20:32,198 | B-220512 2018-01 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:34,536 | No se pudo leer B-220512_201802_2024200528.xls: ImportError
+2026-11-28 21:20:34,537 | B-220512 2018-02 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:36,868 | No se pudo leer B-220512_201803_2024200528.xls: ImportError
+2026-11-28 21:20:36,869 | B-220512 2018-03 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:39,209 | No se pudo leer B-220512_201804_2024200528.xls: ImportError
+2026-11-28 21:20:39,211 | B-220512 2018-04 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:20:41,538 | No se pudo leer B-220512_201805_2024200528.xls: ImportError
+2026-11-28 21:20:41,539 | B-220512 2018-05 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:20:43,878 | No se pudo leer B-220512_201806_2024200528.xls: ImportError
+2026-11-28 21:20:43,878 | B-220512 2018-06 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:20:46,208 | No se pudo leer B-220512_201807_2024200528.xls: ImportError
+2026-11-28 21:20:46,209 | B-220512 2018-07 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:20:48,546 | No se pudo leer B-220512_201808_2024200528.xls: ImportError
+2026-11-28 21:20:48,547 | B-220512 2018-08 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:50,874 | No se pudo leer B-220512_201809_2024200528.xls: ImportError
+2026-11-28 21:20:50,875 | B-220512 2018-09 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:53,221 | No se pudo leer B-220512_201810_2024200528.xls: ImportError
+2026-11-28 21:20:53,222 | B-220512 2018-10 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:55,552 | No se pudo leer B-220512_201811_2024200528.xls: ImportError
+2026-11-28 21:20:55,553 | B-220512 2018-11 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:20:57,879 | No se pudo leer B-220512_201812_2024200528.xls: ImportError
+2026-11-28 21:20:57,880 | B-220512 2018-12 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:21:00,236 | No se pudo leer B-220512_201902_2024200528.xls: ImportError
+2026-11-28 21:21:00,236 | B-220512 2019-02 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:21:02,571 | No se pudo leer B-220512_201903_2024200528.xls: ImportError
+2026-11-28 21:21:02,572 | B-220512 2019-03 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:21:04,903 | No se pudo leer B-220512_201904_2024200528.xls: ImportError
+2026-11-28 21:21:04,904 | B-220512 2019-04 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:21:07,226 | No se pudo leer B-220512_201905_2024200528.xls: ImportError
+2026-11-28 21:21:07,227 | B-220512 2019-05 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:21:09,556 | No se pudo leer B-220512_201906_2024200528.xls: ImportError
+2026-11-28 21:21:09,556 | B-220512 2019-06 | filas=-1 | HTTP 200 | 39936 bytes | ok
+2026-11-28 21:21:11,893 | No se pudo leer B-220512_201907_2024200528.xls: ImportError
+2026-11-28 21:21:11,894 | B-220512 2019-07 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:21:14,233 | No se pudo leer B-220512_201908_2024200528.xls: ImportError
+2026-11-28 21:21:14,235 | B-220512 2019-08 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:21:16,568 | No se pudo leer B-220512_201909_2024200528.xls: ImportError
+2026-11-28 21:21:16,569 | B-220512 2019-09 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:21:18,902 | No se pudo leer B-220512_201910_2024200528.xls: ImportError
+2026-11-28 21:21:18,903 | B-220512 2019-10 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:21:21,241 | No se pudo leer B-220512_201911_2024200528.xls: ImportError
+2026-11-28 21:21:21,242 | B-220512 2019-11 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:21:23,570 | No se pudo leer B-220512_201912_2024200528.xls: ImportError
+2026-11-28 21:21:23,572 | B-220512 2019-12 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:21:25,906 | No se pudo leer B-220512_202001_2024200528.xls: ImportError
+2026-11-28 21:21:25,907 | B-220512 2020-01 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:21:28,234 | No se pudo leer B-220512_202002_2024200528.xls: ImportError
+2026-11-28 21:21:28,235 | B-220512 2020-02 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:21:30,568 | No se pudo leer B-220512_202003_2024200528.xls: ImportError
+2026-11-28 21:21:30,569 | B-220512 2020-03 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:21:32,903 | No se pudo leer B-220512_202004_2024200528.xls: ImportError
+2026-11-28 21:21:32,904 | B-220512 2020-04 | filas=-1 | HTTP 200 | 46080 bytes | ok
+2026-11-28 21:21:35,242 | No se pudo leer B-220512_202005_2024200528.xls: ImportError
+2026-11-28 21:21:35,242 | B-220512 2020-05 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:21:37,579 | No se pudo leer B-220512_202006_2024200528.xls: ImportError
+2026-11-28 21:21:37,580 | B-220512 2020-06 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:21:39,918 | No se pudo leer B-220512_202007_2024200528.xls: ImportError
+2026-11-28 21:21:39,919 | B-220512 2020-07 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:21:42,261 | No se pudo leer B-220512_202008_2024200528.xls: ImportError
+2026-11-28 21:21:42,262 | B-220512 2020-08 | filas=-1 | HTTP 200 | 42496 bytes | ok
+2026-11-28 21:21:44,591 | No se pudo leer B-220512_202009_2024200528.xls: ImportError
+2026-11-28 21:21:44,592 | B-220512 2020-09 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:21:46,929 | No se pudo leer B-220512_202010_2024200528.xls: ImportError
+2026-11-28 21:21:46,929 | B-220512 2020-10 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:21:49,256 | No se pudo leer B-220512_202011_2024200528.xls: ImportError
+2026-11-28 21:21:49,256 | B-220512 2020-11 | filas=-1 | HTTP 200 | 43520 bytes | ok
+2026-11-28 21:21:51,586 | No se pudo leer B-220512_202012_2024200528.xls: ImportError
+2026-11-28 21:21:51,588 | B-220512 2020-12 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:21:53,920 | No se pudo leer B-220512_202101_2024200528.xls: ImportError
+2026-11-28 21:21:53,921 | B-220512 2021-01 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:21:56,248 | No se pudo leer B-220512_202102_2024200528.xls: ImportError
+2026-11-28 21:21:56,249 | B-220512 2021-02 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:21:58,576 | No se pudo leer B-220512_202103_2024200528.xls: ImportError
+2026-11-28 21:21:58,577 | B-220512 2021-03 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:00,910 | No se pudo leer B-220512_202104_2024200528.xls: ImportError
+2026-11-28 21:22:00,911 | B-220512 2021-04 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:03,245 | No se pudo leer B-220512_202105_2024200528.xls: ImportError
+2026-11-28 21:22:03,246 | B-220512 2021-05 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:05,581 | No se pudo leer B-220512_202106_2024200528.xls: ImportError
+2026-11-28 21:22:05,582 | B-220512 2021-06 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:07,933 | No se pudo leer B-220512_202107_2024200528.xls: ImportError
+2026-11-28 21:22:07,934 | B-220512 2021-07 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:10,267 | No se pudo leer B-220512_202108_2024200528.xls: ImportError
+2026-11-28 21:22:10,269 | B-220512 2021-08 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:12,618 | No se pudo leer B-220512_202109_2024200528.xls: ImportError
+2026-11-28 21:22:12,619 | B-220512 2021-09 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:14,948 | No se pudo leer B-220512_202110_2024200528.xls: ImportError
+2026-11-28 21:22:14,949 | B-220512 2021-10 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:17,277 | No se pudo leer B-220512_202111_2024200528.xls: ImportError
+2026-11-28 21:22:17,278 | B-220512 2021-11 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:19,603 | No se pudo leer B-220512_202112_2024200528.xls: ImportError
+2026-11-28 21:22:19,604 | B-220512 2021-12 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:21,936 | No se pudo leer B-220512_202201_2024200528.xls: ImportError
+2026-11-28 21:22:21,937 | B-220512 2022-01 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:24,272 | No se pudo leer B-220512_202202_2024200528.xls: ImportError
+2026-11-28 21:22:24,272 | B-220512 2022-02 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:26,609 | No se pudo leer B-220512_202203_2024200528.xls: ImportError
+2026-11-28 21:22:26,610 | B-220512 2022-03 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:28,958 | No se pudo leer B-220512_202204_2024200528.xls: ImportError
+2026-11-28 21:22:28,959 | B-220512 2022-04 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:31,295 | No se pudo leer B-220512_202205_2024200528.xls: ImportError
+2026-11-28 21:22:31,296 | B-220512 2022-05 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:33,628 | No se pudo leer B-220512_202206_2024200528.xls: ImportError
+2026-11-28 21:22:33,630 | B-220512 2022-06 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:35,958 | No se pudo leer B-220512_202207_2024200528.xls: ImportError
+2026-11-28 21:22:35,959 | B-220512 2022-07 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:38,299 | No se pudo leer B-220512_202208_2024200528.xls: ImportError
+2026-11-28 21:22:38,300 | B-220512 2022-08 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:40,630 | No se pudo leer B-220512_202209_2024200528.xls: ImportError
+2026-11-28 21:22:40,631 | B-220512 2022-09 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:42,975 | No se pudo leer B-220512_202210_2024200528.xls: ImportError
+2026-11-28 21:22:42,976 | B-220512 2022-10 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:22:45,313 | No se pudo leer B-220512_202211_2024200528.xls: ImportError
+2026-11-28 21:22:45,314 | B-220512 2022-11 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:47,658 | No se pudo leer B-220512_202212_2024200528.xls: ImportError
+2026-11-28 21:22:47,659 | B-220512 2022-12 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:49,989 | No se pudo leer B-220512_202301_2024200528.xls: ImportError
+2026-11-28 21:22:49,990 | B-220512 2023-01 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:52,331 | No se pudo leer B-220512_202302_2024200528.xls: ImportError
+2026-11-28 21:22:52,332 | B-220512 2023-02 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:54,669 | No se pudo leer B-220512_202303_2024200528.xls: ImportError
+2026-11-28 21:22:54,670 | B-220512 2023-03 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:56,998 | No se pudo leer B-220512_202304_2024200528.xls: ImportError
+2026-11-28 21:22:56,999 | B-220512 2023-04 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:22:59,328 | No se pudo leer B-220512_202305_2024200528.xls: ImportError
+2026-11-28 21:22:59,329 | B-220512 2023-05 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:23:01,666 | No se pudo leer B-220512_202306_2024200528.xls: ImportError
+2026-11-28 21:23:01,667 | B-220512 2023-06 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:23:03,994 | No se pudo leer B-220512_202307_2024200528.xls: ImportError
+2026-11-28 21:23:03,995 | B-220512 2023-07 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:23:06,323 | No se pudo leer B-220512_202308_2024200528.xls: ImportError
+2026-11-28 21:23:06,323 | B-220512 2023-08 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:23:08,661 | No se pudo leer B-220512_202309_2024200528.xls: ImportError
+2026-11-28 21:23:08,662 | B-220512 2023-09 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:23:11,000 | No se pudo leer B-220512_202310_2024200528.xls: ImportError
+2026-11-28 21:23:11,001 | B-220512 2023-10 | filas=-1 | HTTP 200 | 40960 bytes | ok
+2026-11-28 21:23:13,369 | No se pudo leer B-220512_202311_2024200528.xls: ImportError
+2026-11-28 21:23:13,369 | B-220512 2023-11 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:15,706 | No se pudo leer B-220512_202312_2024200528.xls: ImportError
+2026-11-28 21:23:15,707 | B-220512 2023-12 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:18,049 | No se pudo leer B-220512_202401_2024200528.xls: ImportError
+2026-11-28 21:23:18,049 | B-220512 2024-01 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:20,394 | No se pudo leer B-220512_202402_2024200528.xls: ImportError
+2026-11-28 21:23:20,396 | B-220512 2024-02 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:22,741 | No se pudo leer B-220512_202403_2024200528.xls: ImportError
+2026-11-28 21:23:22,742 | B-220512 2024-03 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:25,081 | No se pudo leer B-220512_202404_2024200528.xls: ImportError
+2026-11-28 21:23:25,081 | B-220512 2024-04 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:27,411 | No se pudo leer B-220512_202405_2024200528.xls: ImportError
+2026-11-28 21:23:27,412 | B-220512 2024-05 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:29,750 | No se pudo leer B-220512_202406_2024200528.xls: ImportError
+2026-11-28 21:23:29,751 | B-220512 2024-06 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:32,081 | No se pudo leer B-220512_202407_2024200528.xls: ImportError
+2026-11-28 21:23:32,082 | B-220512 2024-07 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:34,432 | No se pudo leer B-220512_202408_2024200528.xls: ImportError
+2026-11-28 21:23:34,432 | B-220512 2024-08 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:23:36,768 | No se pudo leer B-220512_202409_2024200528.xls: ImportError
+2026-11-28 21:23:36,769 | B-220512 2024-09 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:23:39,101 | No se pudo leer B-220512_202410_2024200528.xls: ImportError
+2026-11-28 21:23:39,102 | B-220512 2024-10 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:41,426 | No se pudo leer B-220512_202411_2024200528.xls: ImportError
+2026-11-28 21:23:41,427 | B-220512 2024-11 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:43,811 | No se pudo leer B-220512_202412_2024200528.xls: ImportError
+2026-11-28 21:23:43,812 | B-220512 2024-12 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:23:46,148 | No se pudo leer B-220512_202501_2024200528.xls: ImportError
+2026-11-28 21:23:46,149 | B-220512 2025-01 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:23:48,485 | No se pudo leer B-220512_202502_2024200528.xls: ImportError
+2026-11-28 21:23:48,486 | B-220512 2025-02 | filas=-1 | HTTP 200 | 43008 bytes | ok
+2026-11-28 21:23:50,828 | No se pudo leer B-220512_202503_2024200528.xls: ImportError
+2026-11-28 21:23:50,829 | B-220512 2025-03 | filas=-1 | HTTP 200 | 44032 bytes | ok
+2026-11-28 21:23:53,165 | No se pudo leer B-220512_202504_2024200528.xls: ImportError
+2026-11-28 21:23:53,166 | B-220512 2025-04 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:23:55,504 | No se pudo leer B-220512_202505_2024200528.xls: ImportError
+2026-11-28 21:23:55,505 | B-220512 2025-05 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:23:57,840 | No se pudo leer B-220512_202506_2024200528.xls: ImportError
+2026-11-28 21:23:57,841 | B-220512 2025-06 | filas=-1 | HTTP 200 | 42496 bytes | ok
+2026-11-28 21:24:00,179 | No se pudo leer B-220512_202507_2024200528.xls: ImportError
+2026-11-28 21:24:00,180 | B-220512 2025-07 | filas=-1 | HTTP 200 | 38912 bytes | ok
+2026-11-28 21:24:02,502 | No se pudo leer B-220512_202508_2024200528.xls: ImportError
+2026-11-28 21:24:02,503 | B-220512 2025-08 | filas=-1 | HTTP 200 | 41984 bytes | ok
+2026-11-28 21:24:04,838 | No se pudo leer B-220512_202509_2024200528.xls: ImportError
+2026-11-28 21:24:04,839 | B-220512 2025-09 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:24:07,169 | No se pudo leer B-220512_202510_2024200528.xls: ImportError
+2026-11-28 21:24:07,170 | B-220512 2025-10 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:24:09,498 | No se pudo leer B-220512_202511_2024200528.xls: ImportError
+2026-11-28 21:24:09,500 | B-220512 2025-11 | filas=-1 | HTTP 200 | 39424 bytes | ok
+2026-11-28 21:24:11,832 | No se pudo leer B-220512_202512_2024200528.xls: ImportError
+2026-11-28 21:24:11,833 | B-220512 2025-12 | filas=-1 | HTTP 200 | 41472 bytes | ok
+2026-11-28 21:24:11,838 | Resumen morosidad: {'ok': 191, 'ya_existe': 1}
+2026-11-28 21:24:15,361 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-28 21:24:15,362 | DETENIDO por rechazo de la fuente: robots.txt no permite la ruta
+2026-11-28 21:26:55,644 | Inicio 02_scraping_web | modo=descargar_todo | 2010-01-01 a 2025-12-31
+2026-11-28 21:26:59,032 | Sin robots.txt válido (HTTP 404) | https://intranet2.sbs.gob.pe
+2026-11-28 21:26:59,090 | Resumen morosidad: {'ya_existe': 192}
+2026-11-28 21:27:02,536 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-28 21:27:02,542 | Incidencia registrada en incidencias_fuente.md
+2026-11-28 21:27:02,543 | DETENIDO por restricción de la fuente: robots.txt no permite la ruta
+2026-11-28 21:31:58,039 | Inicio 02_scraping_web | modo=descargar_todo | 2010-01-01 a 2025-12-31
+2026-11-28 21:32:01,456 | Sin robots.txt válido (HTTP 404) | https://intranet2.sbs.gob.pe
+2026-11-28 21:32:01,514 | Resumen morosidad: {'ya_existe': 192}
+2026-11-28 21:32:05,035 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-28 21:32:05,039 | Incidencia registrada en incidencias_fuente.md
+2026-11-28 21:32:05,040 | DETENIDO por restricción de la fuente: robots.txt no permite la ruta

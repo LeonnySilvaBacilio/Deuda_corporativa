@@ -1,2 +1,80 @@
 [2026-11-27 04:45:08] --- INICIO EXTRACCIÓN API BCRP ---
 [2026-11-27 04:45:10] EXITO: PN01270PM | 144 filas | HTTP 200
+[2026-11-28 13:09:21] === INICIO DE EXTRACCIÓN API BCRP ===
+[2026-11-28 13:09:21] Descargando tasa_referencia (Código: PD12301MD)...
+[2026-11-28 13:09:24] ✅ tasa_referencia descargada: 4152 registros. HTTP 200.
+[2026-11-28 13:09:24] Descargando bono_10y (Código: PD31893DD)...
+[2026-11-28 13:09:26] ✅ bono_10y descargada: 4152 registros. HTTP 200.
+[2026-11-28 13:09:26] ✅ Datos consolidados guardados en: /content/drive/MyDrive/LEONNY_SILVA_2024200528_U2/N.3_Base_de_datos_y_codigo/datos_crudos/bcrp_datos_crudos_consolidados.csv
+[2026-11-28 13:09:26] === FIN DE EXTRACCIÓN API BCRP ===
+2026-11-28 14:06:49,177 | === INICIANDO EXTRACCIÓN DIARIA ===
+2026-11-28 14:06:52,406 | Descargado PD12301MD | Tramo: 2010-1-1/2010-12-31 | HTTP 200
+2026-11-28 14:06:53,907 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:06:54,330 | Descargado PD12301MD | Tramo: 2011-1-1/2011-12-31 | HTTP 200
+2026-11-28 14:06:55,831 | ✅ tasa_referencia_d (diaria): 260 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:06:56,274 | Descargado PD12301MD | Tramo: 2012-1-1/2012-12-31 | HTTP 200
+2026-11-28 14:06:57,775 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:06:58,173 | Descargado PD12301MD | Tramo: 2013-1-1/2013-12-31 | HTTP 200
+2026-11-28 14:06:59,674 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:00,055 | Descargado PD12301MD | Tramo: 2014-1-1/2014-12-31 | HTTP 200
+2026-11-28 14:07:01,556 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:01,947 | Descargado PD12301MD | Tramo: 2015-1-1/2015-12-31 | HTTP 200
+2026-11-28 14:07:03,448 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:03,852 | Descargado PD12301MD | Tramo: 2016-1-1/2016-12-31 | HTTP 200
+2026-11-28 14:07:05,353 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:05,740 | Descargado PD12301MD | Tramo: 2017-1-1/2017-12-31 | HTTP 200
+2026-11-28 14:07:07,241 | ✅ tasa_referencia_d (diaria): 260 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:07,639 | Descargado PD12301MD | Tramo: 2018-1-1/2018-12-31 | HTTP 200
+2026-11-28 14:07:09,140 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:09,897 | Descargado PD12301MD | Tramo: 2019-1-1/2019-12-31 | HTTP 200
+2026-11-28 14:07:11,399 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:12,133 | Descargado PD12301MD | Tramo: 2020-1-1/2020-12-31 | HTTP 200
+2026-11-28 14:07:13,634 | ✅ tasa_referencia_d (diaria): 262 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:14,337 | Descargado PD12301MD | Tramo: 2021-1-1/2021-12-31 | HTTP 200
+2026-11-28 14:07:15,838 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:16,544 | Descargado PD12301MD | Tramo: 2022-1-1/2022-12-31 | HTTP 200
+2026-11-28 14:07:18,045 | ✅ tasa_referencia_d (diaria): 260 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:18,454 | Descargado PD12301MD | Tramo: 2023-1-1/2023-12-31 | HTTP 200
+2026-11-28 14:07:19,957 | ✅ tasa_referencia_d (diaria): 260 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:20,331 | Descargado PD12301MD | Tramo: 2024-1-1/2024-12-31 | HTTP 200
+2026-11-28 14:07:21,832 | ✅ tasa_referencia_d (diaria): 262 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:22,245 | Descargado PD12301MD | Tramo: 2025-1-1/2025-12-31 | HTTP 200
+2026-11-28 14:07:23,747 | ✅ tasa_referencia_d (diaria): 261 registros. Nombre API: Tasas de interés - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:24,467 | Descargado PD31893DD | Tramo: 2010-1-1/2010-12-31 | HTTP 200
+2026-11-28 14:07:25,968 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:26,671 | Descargado PD31893DD | Tramo: 2011-1-1/2011-12-31 | HTTP 200
+2026-11-28 14:07:28,172 | ✅ bono_10y_d (diaria): 260 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:28,892 | Descargado PD31893DD | Tramo: 2012-1-1/2012-12-31 | HTTP 200
+2026-11-28 14:07:30,396 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:31,130 | Descargado PD31893DD | Tramo: 2013-1-1/2013-12-31 | HTTP 200
+2026-11-28 14:07:32,631 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:33,337 | Descargado PD31893DD | Tramo: 2014-1-1/2014-12-31 | HTTP 200
+2026-11-28 14:07:34,838 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:35,566 | Descargado PD31893DD | Tramo: 2015-1-1/2015-12-31 | HTTP 200
+2026-11-28 14:07:37,067 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:37,783 | Descargado PD31893DD | Tramo: 2016-1-1/2016-12-31 | HTTP 200
+2026-11-28 14:07:39,284 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:39,662 | Descargado PD31893DD | Tramo: 2017-1-1/2017-12-31 | HTTP 200
+2026-11-28 14:07:41,163 | ✅ bono_10y_d (diaria): 260 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:41,547 | Descargado PD31893DD | Tramo: 2018-1-1/2018-12-31 | HTTP 200
+2026-11-28 14:07:43,048 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:43,762 | Descargado PD31893DD | Tramo: 2019-1-1/2019-12-31 | HTTP 200
+2026-11-28 14:07:45,262 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:45,967 | Descargado PD31893DD | Tramo: 2020-1-1/2020-12-31 | HTTP 200
+2026-11-28 14:07:47,468 | ✅ bono_10y_d (diaria): 262 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:48,181 | Descargado PD31893DD | Tramo: 2021-1-1/2021-12-31 | HTTP 200
+2026-11-28 14:07:49,681 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:50,382 | Descargado PD31893DD | Tramo: 2022-1-1/2022-12-31 | HTTP 200
+2026-11-28 14:07:51,883 | ✅ bono_10y_d (diaria): 260 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:52,262 | Descargado PD31893DD | Tramo: 2023-1-1/2023-12-31 | HTTP 200
+2026-11-28 14:07:53,763 | ✅ bono_10y_d (diaria): 260 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:54,146 | Descargado PD31893DD | Tramo: 2024-1-1/2024-12-31 | HTTP 200
+2026-11-28 14:07:55,647 | ✅ bono_10y_d (diaria): 262 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:56,030 | Descargado PD31893DD | Tramo: 2025-1-1/2025-12-31 | HTTP 200
+2026-11-28 14:07:57,532 | ✅ bono_10y_d (diaria): 261 registros. Nombre API: Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:07:57,532 | === INICIANDO EXTRACCIÓN MENSUAL ===
+2026-11-28 14:07:57,937 | Descargado PD04722MM | Tramo: 2010-1/2025-12 | HTTP 200
+2026-11-28 14:07:59,438 | ✅ tasa_referencia_m (mensual): 192 registros. Nombre API: Tasas de interés del Banco Central de Reserva - Tasa de Referencia de la Política Monetaria
+2026-11-28 14:07:59,840 | Descargado PD31895MM | Tramo: 2010-1/2025-12 | HTTP 200
+2026-11-28 14:08:01,341 | ✅ bono_10y_m (mensual): 192 registros. Nombre API: Tasas de interés de bonos del gobierno peruano - Rendimiento del Bono del gobierno peruano a 10 años (en S/)
+2026-11-28 14:08:01,370 | === EXTRACCIÓN FINALIZADA. Total filas: 8732 ===

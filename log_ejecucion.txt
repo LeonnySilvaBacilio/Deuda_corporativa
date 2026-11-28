@@ -498,3 +498,60 @@
 2026-11-28 21:56:38,646 | Filtro IQR: 1686 -> 1424 filas
 2026-11-28 21:56:38,670 | Exportado datos_procesados_panel.csv | filas=1424 | sha256=0fb62ca32d3581d26435ccccb99c42cd05c4f4a21561297b0d1a962d4f2e2171
 2026-11-28 21:56:38,671 | Fin Script 03: Limpieza y Procesamiento
+2026-11-28 22:03:17,288 | Inicio Script 04: Análisis y Gráficos
+2026-11-28 22:03:18,426 | Generado 01_evolucion_tasas_pendiente_macro.png
+2026-11-28 22:03:18,638 | Generado 02_dispersion_morosidad_panel.png
+2026-11-28 22:03:18,639 | Omitido 03_evolucion_spread_corporativo.png: sin observaciones válidas de spread
+2026-11-28 22:03:18,642 | Omitido 04_relacion_spread_morosidad.png: observaciones válidas insuficientes
+2026-11-28 22:03:18,643 | Fin Script 04: Análisis y Gráficos
+2026-11-28 22:11:55,966 | Inicio Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:16:08,295 | Inicio Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:16:08,437 | Modelo panel_spread_betas: observaciones válidas insuficientes (0 filas).
+2026-11-28 22:18:56,227 | Inicio Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:18:56,315 | Modelo panel_spread_betas: observaciones válidas insuficientes (0 filas).
+2026-11-28 22:20:26,462 | Inicio Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:20:26,551 | Modelo panel_spread_betas: observaciones válidas insuficientes (0 filas).
+2026-11-28 22:20:26,566 | [panel_morosidad_macro_betas] n=1424 | R2=0.0198 | DW=2.0428 | BP_p=0.07192 | JB_p=8.903e-08 | Error=Cluster (banco)
+2026-11-28 22:20:26,580 | [macro_bono10y_betas] n=192 | R2=0.4780 | DW=0.1491 | BP_p=0.05689 | JB_p=0.9842 | Error=HC3
+2026-11-28 22:20:27,299 | Generado 01_evolucion_tasas_pendiente_macro.png
+2026-11-28 22:20:27,643 | Generado 02_dispersion_morosidad_panel.png
+2026-11-28 22:20:28,042 | Generado 03_evolucion_spread_corporativo.png
+2026-11-28 22:26:52,251 | Inicio Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:26:52,347 | Modelo panel_spread_betas: observaciones válidas insuficientes (0 filas).
+2026-11-28 22:26:52,359 | [panel_morosidad_macro_betas] n=1424 | R2=0.0198 | DW=2.0428 | BP_p=0.07192 | JB_p=8.903e-08 | Error=Cluster (banco)
+2026-11-28 22:26:52,371 | [macro_bono10y_betas] n=192 | R2=0.4780 | DW=0.1491 | BP_p=0.05689 | JB_p=0.9842 | Error=HC3
+2026-11-28 22:26:52,933 | Generado 01_evolucion_tasas_pendiente_macro.png
+2026-11-28 22:26:53,375 | Generado 02_dispersion_morosidad_panel.png
+2026-11-28 22:26:53,597 | Generado 03_evolucion_spread_corporativo.png
+2026-11-28 22:26:53,812 | Generado 04_relacion_spread_morosidad.png
+2026-11-28 22:26:53,813 | Fin Script 04: Pruebas Estadísticas, Betas y Gráficos
+2026-11-28 22:34:32,989 | Inicio Script 04: Econometría de Panel, Serie de Tiempo y Gráficos
+2026-11-28 22:34:33,001 | Calculando estadísticos descriptivos y matriz de correlación de Pearson...
+2026-11-28 22:34:33,069 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/estadisticos_descriptivos_panel.csv
+2026-11-28 22:34:33,090 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/matriz_correlacion_pearson_panel.csv
+2026-11-28 22:34:33,093 | Iniciando estimación del Modelo de Panel (2016-2025)...
+2026-11-28 22:34:33,100 | Observaciones válidas insuficientes para estimar panel de 'spread' (n=0). Verifica que 'tasa_corp' esté cargada en 2016-2025 sin imputar.
+2026-11-28 22:34:33,102 | Iniciando Submodelo de Serie de Tiempo (2010-2025)...
+2026-11-28 22:34:33,133 | ADF tasa_ref | stat=-3.2153 | lags=4 | p=0.01912 | crit_5%=-2.877123351472649
+2026-11-28 22:34:33,153 | ADF bono_10y | stat=-2.4479 | lags=1 | p=0.1287 | crit_5%=-2.8768752281673717
+2026-11-28 22:34:33,189 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/resultados_submodelo_macro_hac.csv
+2026-11-28 22:34:33,480 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_01_evolucion_spread.png
+2026-11-28 22:34:33,947 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_02_boxplot_morosidad_anual.png
+2026-11-28 22:34:34,240 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_03_dispersion_morosidad_spread.png
+2026-11-28 22:34:34,873 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_04_heatmap_correlacion_panel.png
+2026-11-28 22:34:34,876 | Fin Script 04: Ejecución completada.
+2026-11-28 22:35:37,945 | Inicio Script 04: Econometría de Panel, Serie de Tiempo y Gráficos
+2026-11-28 22:35:37,954 | Calculando estadísticos descriptivos y matriz de correlación de Pearson...
+2026-11-28 22:35:37,964 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/estadisticos_descriptivos_panel.csv
+2026-11-28 22:35:37,975 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/matriz_correlacion_pearson_panel.csv
+2026-11-28 22:35:37,976 | Iniciando estimación del Modelo de Panel (2016-2025)...
+2026-11-28 22:35:37,981 | Observaciones válidas insuficientes para estimar panel de 'spread' (n=0). Verifica que 'tasa_corp' esté cargada en 2016-2025 sin imputar.
+2026-11-28 22:35:37,982 | Iniciando Submodelo de Serie de Tiempo (2010-2025)...
+2026-11-28 22:35:37,991 | ADF tasa_ref | stat=-3.2153 | lags=4 | p=0.01912 | crit_5%=-2.877123351472649
+2026-11-28 22:35:37,998 | ADF bono_10y | stat=-2.4479 | lags=1 | p=0.1287 | crit_5%=-2.8768752281673717
+2026-11-28 22:35:38,015 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/resultados_submodelo_macro_hac.csv
+2026-11-28 22:35:38,179 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_01_evolucion_spread.png
+2026-11-28 22:35:38,407 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_02_boxplot_morosidad_anual.png
+2026-11-28 22:35:38,555 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_03_dispersion_morosidad_spread.png
+2026-11-28 22:35:38,799 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_04_heatmap_correlacion_panel.png
+2026-11-28 22:35:38,800 | Fin Script 04: Ejecución completada.

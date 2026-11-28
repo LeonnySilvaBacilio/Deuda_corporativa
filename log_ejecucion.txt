@@ -476,3 +476,25 @@
 2026-11-28 21:32:05,035 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
 2026-11-28 21:32:05,039 | Incidencia registrada en incidencias_fuente.md
 2026-11-28 21:32:05,040 | DETENIDO por restricción de la fuente: robots.txt no permite la ruta
+2026-11-28 21:49:47,194 | Inicio Script 03: Limpieza y Procesamiento (sin imputación)
+2026-11-28 21:49:47,199 | Cargando BCRP desde: datos_crudos_bcrp_2024200528.csv
+2026-11-28 21:49:51,408 | Archivos de morosidad SBS detectados: 192
+2026-11-28 21:49:53,691 | Archivos de tasas corporativas SBS detectados: 0
+2026-11-28 21:49:53,693 | Sin archivos en sbs_tasas; tasa_corp quedará como NaN (sin imputar).
+2026-11-28 21:49:53,721 | Exportado datos_procesados_macro.csv | filas=192 | sha256=524be880ba190110ea6a6158a2b1df0d0d9887a449dfcb9503b98c1a6810e7c5
+2026-11-28 21:49:53,731 | Duplicados (periodo, banco) eliminados en panel: 0
+2026-11-28 21:49:53,733 | Filas vacías eliminadas en panel: 0
+2026-11-28 21:49:53,738 | Filtro IQR: 1686 -> 1529 filas
+2026-11-28 21:49:53,757 | Exportado datos_procesados_panel.csv | filas=1529 | sha256=074cef3fffe416b87422b7eed423a1ff02384dc9d8d8c1a3dd42fbef75845c34
+2026-11-28 21:49:53,757 | Fin Script 03: Limpieza y Procesamiento
+2026-11-28 21:56:35,417 | Inicio Script 03: Limpieza y Procesamiento (sin imputación)
+2026-11-28 21:56:35,421 | Cargando BCRP desde: datos_crudos_bcrp_2024200528.csv
+2026-11-28 21:56:35,997 | Archivos de morosidad SBS detectados: 192
+2026-11-28 21:56:38,609 | Archivos de tasas corporativas SBS detectados: 0
+2026-11-28 21:56:38,610 | Sin archivos en sbs_tasas; tasa_corp quedará como NaN (sin imputar).
+2026-11-28 21:56:38,628 | Exportado datos_procesados_macro.csv | filas=192 | sha256=607232fae19703736680f52685ad59fbe15c5d04be3774f1c8f04d35161ed5ff
+2026-11-28 21:56:38,637 | Duplicados (periodo, banco) eliminados en panel: 0
+2026-11-28 21:56:38,638 | Filas vacías eliminadas en panel: 0
+2026-11-28 21:56:38,646 | Filtro IQR: 1686 -> 1424 filas
+2026-11-28 21:56:38,670 | Exportado datos_procesados_panel.csv | filas=1424 | sha256=0fb62ca32d3581d26435ccccb99c42cd05c4f4a21561297b0d1a962d4f2e2171
+2026-11-28 21:56:38,671 | Fin Script 03: Limpieza y Procesamiento

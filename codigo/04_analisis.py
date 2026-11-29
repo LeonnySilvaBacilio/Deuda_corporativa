@@ -1,486 +1,219 @@
 # Leonny Yuveli Silva Bacilio
 # 2024200528
 # Tema N.º 58: Costo de la deuda corporativa en el Perú y su relación con la tasa de referencia
-# Fecha de análisis: 2026-11-28
+# Fecha de extracción: 2026-11-28
 """
-Script 04: Econometría de Panel (2016-2025), Serie de Tiempo Macro (2010-2025) y Gráficos.
+Script 04: tablas y figuras del artículo a partir de datos_procesados.
 
-Reglas de integridad y rigor econométrico:
-- NO realiza imputación ni simulación de datos faltantes.
-- Usa 'banco' como entidad y 'periodo' (convertido a índice temporal/numérico ordenado) como tiempo.
-- Evalúa Hausman (Efectos Fijos vs. Efectos Aleatorios), errores robustos clusterizados por banco
-  (o Driscoll-Kraay si el panel es balanceado), OLS con HAC (Newey-West) y prueba ADF.
+1. Descriptivos y correlación.        2. Raíz unitaria (ADF) y cointegración (Engle-Granger).
+3. Panel en niveles, efectos fijos.   4. Panel en primeras diferencias con rezagos.
+5. Traspaso por segmento y plazo.     6. Figuras.
+
+Errores estándar del panel: Driscoll-Kraay (pocas unidades, muchos meses, choques comunes).
+No se usan efectos fijos por mes: tasa_ref, pendiente y morosidad son comunes a las 6 unidades.
+Por lo mismo, en un panel balanceado FE y RE dan iguales pendientes y Hausman no informa.
 """
-!pip install -q linearmodels
 import logging
-import os
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-import statsmodels.api as sm
-from statsmodels.tsa.stattools import adfuller
-from linearmodels.panel import PanelOLS, RandomEffects
-from scipy import stats
+import statsmodels.formula.api as smf
+from statsmodels.tsa.stattools import adfuller, coint
 
-# ---------- Configuración de rutas con os.path.join ----------
-BASE_DIR = os.path.join(
-    "/content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO",
-    "3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO",
-)
-PROCESADOS_DIR = os.path.join(BASE_DIR, "datos_procesados")
-SALIDAS_DIR = os.path.join(BASE_DIR, "salidas")
-LOG_PATH = os.path.join(BASE_DIR, "log_ejecucion.txt")
+CODIGO_MATRICULA = "2024200528"
+REZAGOS = 3  # rezagos del cambio en la tasa de referencia
 
-RUTA_PANEL = os.path.join(PROCESADOS_DIR, "datos_procesados_panel.csv")
-RUTA_MACRO = os.path.join(PROCESADOS_DIR, "datos_procesados_macro.csv")
+if "__file__" in globals():
+    BASE = Path(__file__).resolve().parents[1]
+else:
+    BASE = Path("drive/MyDrive/LEONNY YUVELI SILVA BACILIO/"
+                "3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO")
+SALIDAS = BASE / "salidas"
+TERMINOS_REF = ["d_tasa_ref"] + [f"d_tasa_ref_l{k}" for k in range(1, REZAGOS + 1)]
+
+logger = logging.getLogger("analisis_04")
 
 
-def configurar_logger() -> logging.Logger:
-    """Configura el registro de ejecución en consola y en log_ejecucion.txt."""
-    os.makedirs(SALIDAS_DIR, exist_ok=True)
-    logger = logging.getLogger("econometria_04_2024200528")
+def configurar_log():
+    SALIDAS.mkdir(parents=True, exist_ok=True)
     logger.setLevel(logging.INFO)
-    logger.propagate = False
     if not logger.handlers:
         formato = logging.Formatter("%(asctime)s | %(message)s")
-        fh = logging.FileHandler(LOG_PATH, encoding="utf-8")
-        fh.setFormatter(formato)
-        ch = logging.StreamHandler()
-        ch.setFormatter(formato)
-        logger.addHandler(fh)
-        logger.addHandler(ch)
-    return logger
+        for h in (logging.FileHandler(BASE / "log_ejecucion.txt", encoding="utf-8"),
+                  logging.StreamHandler()):
+            h.setFormatter(formato)
+            logger.addHandler(h)
 
 
-logger = configurar_logger()
+def guardar(tabla, nombre):
+    tabla.to_csv(SALIDAS / nombre, index=False, encoding="utf-8")
+    logger.info(f"{nombre} | filas={len(tabla)}")
+    print(tabla.round(4).to_string(index=False), "\n")
 
 
-def estadisticos_y_correlaciones(panel_df: pd.DataFrame) -> None:
-    """
-    1. Calcula Media, Mediana, Desv. Est., Min y Max para el Panel (2016-2025)
-    y genera la Matriz de Correlación de Pearson guardada en CSV.
-    """
-    logger.info("Calculando estadísticos descriptivos y matriz de correlación de Pearson...")
-    if panel_df.empty:
-        logger.warning("El dataset de panel está vacío; se omiten estadísticos del panel.")
-        return
-
-    cols_candidatas = [
-        "spread",
-        "tasa_ref",
-        "pendiente_curva",
-        "morosidad_sbs",
-        "tasa_corp",
-        "bono_10y",
-    ]
-    cols_num = [c for c in cols_candidatas if c in panel_df.columns]
-
-    filas_desc = []
-    for col in cols_num:
-        serie = pd.to_numeric(panel_df[col], errors="coerce").dropna()
-        if serie.empty:
-            continue
-        filas_desc.append({
-            "variable": col,
-            "n": int(len(serie)),
-            "media": float(serie.mean()),
-            "mediana": float(serie.median()),
-            "desv_est": float(serie.std()),
-            "min": float(serie.min()),
-            "max": float(serie.max()),
-        })
-
-    if filas_desc:
-        desc_df = pd.DataFrame(filas_desc)
-        ruta_desc = os.path.join(SALIDAS_DIR, "estadisticos_descriptivos_panel.csv")
-        desc_df.to_csv(ruta_desc, index=False, encoding="utf-8")
-        logger.info(f"Guardado {ruta_desc}")
-
-    # Matriz de correlación de Pearson
-    sub_corr = panel_df[cols_num].apply(pd.to_numeric, errors="coerce")
-    # Mantener solo columnas con al menos 2 observaciones no nulas
-    sub_corr = sub_corr[[c for c in sub_corr.columns if sub_corr[c].notna().sum() >= 2]]
-    if sub_corr.shape[1] >= 2:
-        corr_pearson = sub_corr.corr(method="pearson")
-        ruta_corr = os.path.join(SALIDAS_DIR, "matriz_correlacion_pearson_panel.csv")
-        corr_pearson.to_csv(ruta_corr, encoding="utf-8")
-        logger.info(f"Guardado {ruta_corr}")
+def max_rezagos(t):
+    """Regla de Newey-West para el número de rezagos."""
+    return int(np.floor(4 * (t / 100) ** (2 / 9)))
 
 
-def prueba_hausman_fe_re(fe_res, re_res) -> tuple[float | None, float | None, int | None]:
-    """
-    Calcula el estadístico de Hausman comparando coeficientes comunes entre
-    Efectos Fijos (FE) y Efectos Aleatorios (RE):
-    H = (b_FE - b_RE)' [Var(b_FE) - Var(b_RE)]^{-1} (b_FE - b_RE).
-    """
-    b_fe = fe_res.params
-    b_re = re_res.params
-    comunes = [idx for idx in b_fe.index if idx in b_re.index]
-    if not comunes:
-        return None, None, None
-
-    diff = (b_fe.loc[comunes] - b_re.loc[comunes]).to_numpy(dtype=float)
-    cov_fe = fe_res.cov.loc[comunes, comunes].to_numpy(dtype=float)
-    cov_re = re_res.cov.loc[comunes, comunes].to_numpy(dtype=float)
-    var_diff = cov_fe - cov_re
-
-    gl = len(comunes)
-    try:
-        inv_var_diff = np.linalg.pinv(var_diff)
-        estadistico_h = float(diff.T @ inv_var_diff @ diff)
-        estadistico_h = max(estadistico_h, 0.0)
-        p_valor = float(1.0 - stats.chi2.cdf(estadistico_h, df=gl))
-        return estadistico_h, p_valor, gl
-    except Exception as exc:
-        logger.warning(f"No se pudo calcular la prueba de Hausman: {exc}")
-        return None, None, None
+def descriptivos(panel, mensual):
+    filas = []
+    # Las variables comunes se describen una sola vez por mes
+    series = [(f"tasa_corp: {u}", g["tasa_corp"]) for u, g in panel.groupby("unidad")]
+    series += [(v, mensual[v]) for v in ("tasa_ref", "bono_10y", "pendiente_curva", "morosidad")]
+    for nombre, s in series:
+        s = s.dropna()
+        filas.append({"variable": nombre, "n": len(s), "media": s.mean(), "mediana": s.median(),
+                      "desv_est": s.std(), "min": s.min(), "max": s.max()})
+    guardar(pd.DataFrame(filas), "tabla_01_descriptivos.csv")
+    corr = panel[["tasa_corp", "spread", "tasa_ref", "pendiente_curva", "morosidad"]].corr()
+    guardar(corr.rename_axis("variable").reset_index(), "tabla_02_correlacion.csv")
+    return corr
 
 
-def estimar_modelo_panel(panel_df: pd.DataFrame) -> None:
-    """
-    2. Modelo de Panel (2016-2025):
-    - Construye PanelData con 'banco' como entidad y 'periodo' como tiempo.
-    - Ejecuta prueba de Hausman entre Efectos Fijos y Aleatorios e imprime el p-valor.
-    - Estima Efectos Fijos con errores robustos (clusterizados por banco; o Driscoll-Kraay si aplica).
-    - Exporta resultados_regresion_panel.csv.
-    """
-    logger.info("Iniciando estimación del Modelo de Panel (2016-2025)...")
-    y_col = "spread"
-    x_cols = ["tasa_ref", "pendiente_curva", "morosidad_sbs"]
-
-    faltantes = [c for c in [y_col] + x_cols if c not in panel_df.columns]
-    if faltantes:
-        logger.warning(f"Faltan columnas para el modelo de panel: {faltantes}")
-        return
-
-    df_mod = panel_df[["banco", "periodo", y_col] + x_cols].copy()
-    for c in [y_col] + x_cols:
-        df_mod[c] = pd.to_numeric(df_mod[c], errors="coerce")
-
-    # Eliminar filas con valores faltantes en las variables del modelo sin imputar
-    df_mod = df_mod.dropna(subset=["banco", "periodo", y_col] + x_cols).copy()
-    if len(df_mod) < 20 or df_mod["banco"].nunique() < 2 or df_mod["periodo"].nunique() < 2:
-        logger.warning(
-            f"Observaciones válidas insuficientes para estimar panel de 'spread' (n={len(df_mod)}). "
-            "Verifica que 'tasa_corp' esté cargada en 2016-2025 sin imputar."
-        )
-        return
-
-    # Convertir 'periodo' (ej. '2016-01') a Timestamp mensual para el índice temporal del panel
-    df_mod["fecha_periodo"] = pd.to_datetime(df_mod["periodo"].astype(str) + "-01", errors="coerce")
-    df_mod = df_mod.dropna(subset=["fecha_periodo"]).copy()
-    df_panel = df_mod.set_index(["banco", "fecha_periodo"]).sort_index()
-
-    # Estimar Efectos Fijos y Efectos Aleatorios sin covarianzas robustas para Hausman
-    mod_fe_base = PanelOLS(df_panel[y_col], df_panel[x_cols], entity_effects=True)
-    res_fe_base = mod_fe_base.fit(cov_type="unadjusted")
-
-    mod_re_base = RandomEffects(df_panel[y_col], df_panel[x_cols])
-    res_re_base = mod_re_base.fit(cov_type="unadjusted")
-
-    h_stat, h_pval, h_gl = prueba_hausman_fe_re(res_fe_base, res_re_base)
-    if h_pval is not None:
-        print(
-            f"Prueba de Hausman (FE vs. RE): estadístico = {h_stat:.4f}, "
-            f"gl = {h_gl}, p-valor = {h_pval:.4g}"
-        )
-        logger.info(f"Hausman stat={h_stat:.4f} | gl={h_gl} | p-valor={h_pval:.4g}")
-        decision = "Efectos Fijos (se rechaza H0 al 5%)" if h_pval < 0.05 else "Efectos Aleatorios (no se rechaza H0 al 5%)"
-        print(f"Sugerencia de Hausman: {decision}")
-    else:
-        print("Prueba de Hausman: no disponible por singularidad o falta de variabilidad.")
-
-    # Estimación principal con Efectos Fijos y errores robustos (clusterizados por banco;
-    # si el panel está estrictamente balanceado, se puede usar kernel='bartlett' / Driscoll-Kraay)
-    n_entidades = df_panel.index.get_level_values(0).nunique()
-    n_periodos = df_panel.index.get_level_values(1).nunique()
-    es_balanceado = (len(df_panel) == n_entidades * n_periodos)
-
-    if es_balanceado:
-        res_fe_rob = mod_fe_base.fit(cov_type="kernel", kernel="bartlett")
-        etiqueta_ee = "Driscoll-Kraay (Bartlett)"
-    else:
-        res_fe_rob = mod_fe_base.fit(cov_type="clustered", cluster_entity=True)
-        etiqueta_ee = "Clusterizado por banco"
-
-    logger.info(f"Modelo FE estimado con errores robustos: {etiqueta_ee}")
-
-    tabla_resultados = pd.DataFrame({
-        "variable": res_fe_rob.params.index,
-        "beta": res_fe_rob.params.values,
-        "error_estandar": res_fe_rob.std_errors.values,
-        "estadistico_t": res_fe_rob.tstats.values,
-        "p_valor": res_fe_rob.pvalues.values,
-        "tipo_error_estandar": etiqueta_ee,
-        "n_observaciones": int(res_fe_rob.nobs),
-        "r2_within": float(res_fe_rob.rsquared_within),
-    })
-
-    ruta_res_panel = os.path.join(SALIDAS_DIR, "resultados_regresion_panel.csv")
-    tabla_resultados.to_csv(ruta_res_panel, index=False, encoding="utf-8")
-    logger.info(f"Guardado {ruta_res_panel}")
+def estacionariedad(panel, mensual):
+    series = [(f"tasa_corp: {u}", g.sort_values("periodo")["tasa_corp"])
+              for u, g in panel.groupby("unidad")]
+    series += [(v, mensual[v]) for v in ("tasa_ref", "pendiente_curva", "morosidad")]
+    filas = []
+    for nombre, s in series:
+        for forma, x in (("nivel", s), ("diferencia", s.diff())):
+            stat, p = adfuller(x.dropna(), autolag="AIC")[:2]
+            filas.append({"serie": nombre, "forma": forma, "adf": stat, "p_valor": p})
+    guardar(pd.DataFrame(filas), "tabla_03_raiz_unitaria.csv")
+    filas = []
+    for u, g in panel.groupby("unidad"):
+        g = g.dropna(subset=["tasa_corp", "tasa_ref"]).sort_values("periodo")
+        stat, p = coint(g["tasa_corp"], g["tasa_ref"])[:2]
+        filas.append({"unidad": u, "engle_granger": stat, "p_valor": p})
+    guardar(pd.DataFrame(filas), "tabla_04_cointegracion.csv")
 
 
-def estimar_submodelo_serie_tiempo(macro_df: pd.DataFrame) -> None:
-    """
-    3. Submodelo de Serie de Tiempo (2010-2025):
-    - Regresión MCO de bono_10y en función de tasa_ref con errores HAC (Newey-West).
-    - Prueba de Dickey-Fuller Aumentada (ADF) a ambas series para verificar estacionariedad.
-    """
-    logger.info("Iniciando Submodelo de Serie de Tiempo (2010-2025)...")
-    if macro_df.empty or "bono_10y" not in macro_df.columns or "tasa_ref" not in macro_df.columns:
-        logger.warning("Faltan series 'bono_10y' o 'tasa_ref' en el dataset macro.")
-        return
-
-    df_ts = macro_df[["periodo", "bono_10y", "tasa_ref"]].copy()
-    df_ts["bono_10y"] = pd.to_numeric(df_ts["bono_10y"], errors="coerce")
-    df_ts["tasa_ref"] = pd.to_numeric(df_ts["tasa_ref"], errors="coerce")
-    df_ts = df_ts.sort_values("periodo").dropna(subset=["bono_10y", "tasa_ref"]).copy()
-
-    if len(df_ts) < 12:
-        logger.warning("Observaciones insuficientes para el submodelo de serie de tiempo.")
-        return
-
-    # Prueba ADF para ambas series en niveles
-    for col in ("tasa_ref", "bono_10y"):
-        serie = df_ts[col].to_numpy(dtype=float)
-        adf_stat, adf_p, lags, _, crit_vals, _ = adfuller(serie, autolag="AIC")
-        estacionaria = adf_p < 0.05
-        print(
-            f"ADF [{col}] (niveles): estadístico = {adf_stat:.4f}, rezagos = {lags}, "
-            f"p-valor = {adf_p:.4g}, estacionaria_5pct = {estacionaria}"
-        )
-        logger.info(
-            f"ADF {col} | stat={adf_stat:.4f} | lags={lags} | p={adf_p:.4g} | crit_5%={crit_vals.get('5%')}"
-        )
-
-    # Regresión MCO de bono_10y en función de tasa_ref con errores HAC (Newey-West)
-    X = sm.add_constant(df_ts["tasa_ref"].to_numpy(dtype=float))
-    y = df_ts["bono_10y"].to_numpy(dtype=float)
-    max_lags = max(1, int(np.floor(4 * (len(df_ts) / 100.0) ** (2 / 9))))
-    modelo_hac = sm.OLS(y, X).fit(cov_type="HAC", cov_kwds={"maxlags": max_lags})
-
-    print("\n--- Submodelo Serie de Tiempo: bono_10y ~ tasa_ref (HAC Newey-West) ---")
-    print(modelo_hac.summary())
-
-    df_hac = pd.DataFrame({
-        "termino": ["constante", "tasa_ref"],
-        "coeficiente": modelo_hac.params,
-        "error_estandar_hac": modelo_hac.bse,
-        "estadistico_z": modelo_hac.tvalues,
-        "p_valor_hac": modelo_hac.pvalues,
-        "rezagos_hac": max_lags,
-        "n_observaciones": int(modelo_hac.nobs),
-        "r2": float(modelo_hac.rsquared),
-    })
-    ruta_hac = os.path.join(SALIDAS_DIR, "resultados_submodelo_macro_hac.csv")
-    df_hac.to_csv(ruta_hac, index=False, encoding="utf-8")
-    logger.info(f"Guardado {ruta_hac}")
+def ajustar_panel(datos, formula):
+    """MCO con efectos fijos por unidad y errores Driscoll-Kraay."""
+    datos = datos.sort_values(["periodo", "unidad"])
+    tiempo = pd.factorize(datos["periodo"], sort=True)[0]
+    return smf.ols(formula, data=datos).fit(
+        cov_type="hac-groupsum",
+        cov_kwds={"time": tiempo, "maxlags": max_rezagos(tiempo.max() + 1)},
+        use_t=True)
 
 
-def generar_graficos(panel_df: pd.DataFrame, macro_df: pd.DataFrame) -> None:
-    """
-    4. Genera los 4 gráficos profesionales en /salidas usando matplotlib y seaborn:
-    - Gráfico 1: Línea de tiempo del Spread promedio mensual (2016-2025).
-    - Gráfico 2: Boxplot de Morosidad agrupado por Año resaltando atípicos.
-    - Gráfico 3: Dispersión Morosidad vs. Spread con recta OLS e intervalo de confianza.
-    - Gráfico 4: Mapa de calor (sns.heatmap) de correlación de variables del panel.
-    """
-    sns.set_theme(style="whitegrid", context="notebook")
-
-    # --- Gráfico 1: Evolución temporal del Spread promedio mensual (2016-2025) ---
-    fig, ax = plt.subplots(figsize=(11, 5.5), dpi=150)
-    if not panel_df.empty and "spread" in panel_df.columns and panel_df["spread"].notna().any():
-        serie_sp = (
-            panel_df.dropna(subset=["spread"])
-            .assign(spread_num=lambda d: pd.to_numeric(d["spread"], errors="coerce"))
-            .dropna(subset=["spread_num"])
-            .groupby("periodo", as_index=False)["spread_num"]
-            .mean()
-            .sort_values("periodo")
-        )
-        serie_sp["fecha"] = pd.to_datetime(serie_sp["periodo"].astype(str) + "-01", errors="coerce")
-        serie_sp = serie_sp.dropna(subset=["fecha"])
-        sns.lineplot(
-            data=serie_sp,
-            x="fecha",
-            y="spread_num",
-            ax=ax,
-            color="#1f4e78",
-            linewidth=2.2,
-            marker="o",
-            markersize=3.5,
-        )
-        ax.axhline(0, color="#666666", linestyle="--", linewidth=1.0)
-        ax.set_ylabel("Spread Promedio (p.p.)")
-        ax.set_title(
-            "Evolución del Spread Corporativo Promedio Mensual (2016–2025)",
-            fontsize=13,
-            fontweight="bold",
-            pad=12,
-        )
-    else:
-        ax.text(
-            0.5,
-            0.5,
-            "Sin observaciones válidas de 'spread' en 2016–2025\n(sin imputar valores faltantes)",
-            ha="center",
-            va="center",
-            fontsize=11,
-            transform=ax.transAxes,
-        )
-        ax.set_ylabel("Spread Promedio (p.p.)")
-        ax.set_title(
-            "Evolución del Spread Corporativo Promedio Mensual (2016–2025)",
-            fontsize=13,
-            fontweight="bold",
-            pad=12,
-        )
-    ax.set_xlabel("Periodo (Mes-Año)")
-    sns.despine(ax=ax)
-    plt.tight_layout()
-    ruta_g1 = os.path.join(SALIDAS_DIR, "grafico_01_evolucion_spread.png")
-    plt.savefig(ruta_g1)
-    plt.close(fig)
-    logger.info(f"Guardado {ruta_g1}")
-
-    # --- Gráfico 2: Boxplot de Morosidad por Año resaltando atípicos ---
-    fig, ax = plt.subplots(figsize=(11, 5.5), dpi=150)
-    if not panel_df.empty and "morosidad_sbs" in panel_df.columns and panel_df["morosidad_sbs"].notna().any():
-        df_box = panel_df.copy()
-        df_box["morosidad_num"] = pd.to_numeric(df_box["morosidad_sbs"], errors="coerce")
-        df_box["anio"] = df_box["periodo"].astype(str).str.slice(0, 4)
-        df_box = df_box.dropna(subset=["morosidad_num", "anio"]).sort_values("anio")
-
-        sns.boxplot(
-            data=df_box,
-            x="anio",
-            y="morosidad_num",
-            ax=ax,
-            color="#a6bddb",
-            width=0.55,
-            flierprops=dict(
-                marker="o",
-                markerfacecolor="#d95f02",
-                markeredgecolor="#7f2704",
-                markersize=5.5,
-                alpha=0.85,
-            ),
-        )
-        ax.set_xlabel("Año")
-        ax.set_ylabel("Morosidad SBS (%)")
-        plt.xticks(rotation=45)
-    ax.set_title(
-        "Dispersión Anual de Morosidad Bancaria y Valores Atípicos (2016–2025)",
-        fontsize=13,
-        fontweight="bold",
-        pad=12,
-    )
-    sns.despine(ax=ax)
-    plt.tight_layout()
-    ruta_g2 = os.path.join(SALIDAS_DIR, "grafico_02_boxplot_morosidad_anual.png")
-    plt.savefig(ruta_g2)
-    plt.close(fig)
-    logger.info(f"Guardado {ruta_g2}")
-
-    # --- Gráfico 3: Dispersión Morosidad vs. Spread con recta OLS e IC ---
-    fig, ax = plt.subplots(figsize=(8.5, 6), dpi=150)
-    if not panel_df.empty and {"morosidad_sbs", "spread"}.issubset(panel_df.columns):
-        df_sc = panel_df[["morosidad_sbs", "spread"]].copy()
-        df_sc["morosidad_sbs"] = pd.to_numeric(df_sc["morosidad_sbs"], errors="coerce")
-        df_sc["spread"] = pd.to_numeric(df_sc["spread"], errors="coerce")
-        df_sc = df_sc.dropna()
-
-        if len(df_sc) >= 3:
-            sns.regplot(
-                data=df_sc,
-                x="morosidad_sbs",
-                y="spread",
-                ax=ax,
-                ci=95,
-                scatter_kws={"alpha": 0.45, "s": 24, "color": "#2b8cbe"},
-                line_kws={"color": "#b2182b", "linewidth": 2.0, "label": "Ajuste OLS (IC 95%)"},
-            )
-            ax.legend(loc="best")
-        else:
-            ax.text(
-                0.5,
-                0.5,
-                "Observaciones válidas insuficientes para Morosidad vs. Spread\n(sin imputar valores faltantes)",
-                ha="center",
-                va="center",
-                fontsize=11,
-                transform=ax.transAxes,
-            )
-    ax.set_title(
-        "Relación entre Morosidad Bancaria y Spread Corporativo (OLS + IC 95%)",
-        fontsize=12.5,
-        fontweight="bold",
-        pad=12,
-    )
-    ax.set_xlabel("Morosidad SBS (%)")
-    ax.set_ylabel("Spread (p.p.)")
-    sns.despine(ax=ax)
-    plt.tight_layout()
-    ruta_g3 = os.path.join(SALIDAS_DIR, "grafico_03_dispersion_morosidad_spread.png")
-    plt.savefig(ruta_g3)
-    plt.close(fig)
-    logger.info(f"Guardado {ruta_g3}")
-
-    # --- Gráfico 4: Mapa de calor de correlación de variables del panel ---
-    fig, ax = plt.subplots(figsize=(8.5, 6.5), dpi=150)
-    cols_hm = [
-        c
-        for c in ["spread", "tasa_ref", "pendiente_curva", "morosidad_sbs", "tasa_corp", "bono_10y"]
-        if c in panel_df.columns
-    ]
-    if not panel_df.empty and cols_hm:
-        sub_hm = panel_df[cols_hm].apply(pd.to_numeric, errors="coerce")
-        sub_hm = sub_hm[[c for c in sub_hm.columns if sub_hm[c].notna().sum() >= 2]]
-        if sub_hm.shape[1] >= 2:
-            sns.heatmap(
-                sub_hm.corr(method="pearson"),
-                annot=True,
-                fmt=".2f",
-                cmap="RdBu_r",
-                center=0.0,
-                vmin=-1.0,
-                vmax=1.0,
-                square=True,
-                linewidths=0.6,
-                ax=ax,
-            )
-    ax.set_title(
-        "Mapa de Calor de Correlación — Variables del Panel (2016–2025)",
-        fontsize=12.5,
-        fontweight="bold",
-        pad=12,
-    )
-    plt.tight_layout()
-    ruta_g4 = os.path.join(SALIDAS_DIR, "grafico_04_heatmap_correlacion_panel.png")
-    plt.savefig(ruta_g4)
-    plt.close(fig)
-    logger.info(f"Guardado {ruta_g4}")
+def tabla_coeficientes(modelo, nombre_modelo):
+    t = pd.DataFrame({"termino": modelo.params.index, "coeficiente": modelo.params.values,
+                      "error_estandar": modelo.bse.values, "p_valor": modelo.pvalues.values})
+    t = t[~t["termino"].str.startswith(("C(unidad)", "Intercept"))].copy()
+    t["modelo"], t["n"], t["r2"] = nombre_modelo, int(modelo.nobs), modelo.rsquared
+    return t
 
 
-def ejecutar_analisis() -> None:
-    """Orquesta la ejecución completa del Script 04."""
-    logger.info("Inicio Script 04: Econometría de Panel, Serie de Tiempo y Gráficos")
+def traspaso(modelo):
+    """Suma de los coeficientes del cambio de la tasa de referencia y su error estándar."""
+    pesos = np.array([1.0 if n in TERMINOS_REF else 0.0 for n in modelo.params.index])
+    efecto = float(pesos @ modelo.params.values)
+    error = float(np.sqrt(pesos @ np.asarray(modelo.cov_params()) @ pesos))
+    return efecto, error
 
-    if not os.path.exists(RUTA_MACRO):
-        raise FileNotFoundError(f"No se encontró el archivo macro en: {RUTA_MACRO}")
 
-    macro_df = pd.read_csv(RUTA_MACRO)
-    panel_df = pd.read_csv(RUTA_PANEL) if os.path.exists(RUTA_PANEL) else pd.DataFrame()
+def preparar_diferencias(panel, mensual):
+    m = mensual.copy()
+    for v in ("tasa_ref", "bono_10y", "morosidad"):
+        m[f"d_{v}"] = m[v].diff()
+    for k in range(1, REZAGOS + 1):
+        m[f"d_tasa_ref_l{k}"] = m["d_tasa_ref"].shift(k)
+    cols = ["periodo", *TERMINOS_REF, "d_bono_10y", "d_morosidad"]
+    d = panel.sort_values(["unidad", "periodo"]).copy()
+    d["d_tasa_corp"] = d.groupby("unidad")["tasa_corp"].diff()
+    d = d.merge(m[cols], on="periodo", how="left")
+    return d.dropna(subset=["d_tasa_corp", *cols[1:]])
 
-    estadisticos_y_correlaciones(panel_df)
-    estimar_modelo_panel(panel_df)
-    estimar_submodelo_serie_tiempo(macro_df)
-    generar_graficos(panel_df, macro_df)
 
-    logger.info("Fin Script 04: Ejecución completada.")
+def modelos(panel, mensual):
+    niveles = panel.dropna(subset=["tasa_corp", "tasa_ref", "pendiente_curva", "morosidad"])
+    m1 = ajustar_panel(niveles, "tasa_corp ~ tasa_ref + pendiente_curva + morosidad + C(unidad)")
+    dif = preparar_diferencias(panel, mensual)
+    derecha = " + ".join(TERMINOS_REF + ["d_bono_10y", "d_morosidad"])
+    m2 = ajustar_panel(dif, f"d_tasa_corp ~ {derecha} + C(unidad)")
+    guardar(pd.concat([tabla_coeficientes(m1, "Niveles FE"),
+                       tabla_coeficientes(m2, "Diferencias FE")]), "tabla_05_panel.csv")
+    efecto, error = traspaso(m2)
+    filas = [{"unidad": "PANEL", "traspaso_acumulado": efecto, "error_estandar": error,
+              "n": int(m2.nobs)}]
+    for u, g in dif.groupby("unidad"):
+        g = g.sort_values("periodo")
+        m = smf.ols(f"d_tasa_corp ~ {derecha}", data=g).fit(
+            cov_type="HAC", cov_kwds={"maxlags": max_rezagos(len(g))})
+        efecto, error = traspaso(m)
+        filas.append({"unidad": u, "traspaso_acumulado": efecto, "error_estandar": error,
+                      "n": int(m.nobs)})
+    tabla = pd.DataFrame(filas)
+    guardar(tabla, "tabla_06_traspaso.csv")
+    return tabla
+
+
+def terminar(figura, nombre):
+    figura.tight_layout()
+    figura.savefig(SALIDAS / nombre, dpi=200)
+    plt.close(figura)
+    logger.info(f"Figura {nombre}")
+
+
+def figuras(panel, mensual, corr, tabla_traspaso):
+    fechas = lambda s: pd.to_datetime(s + "-01")
+
+    fig, ejes = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+    for eje, plazo in zip(ejes, ["Hasta 360 días", "Más de 360 días"]):
+        for seg, g in panel[panel["plazo"] == plazo].groupby("segmento"):
+            eje.plot(fechas(g["periodo"]), g["tasa_corp"], label=seg)
+        eje.plot(fechas(mensual["periodo"]), mensual["tasa_ref"], "k--", label="Tasa de referencia")
+        eje.set_title(f"Préstamos: {plazo.lower()}")
+        eje.set_ylabel("% anual")
+        eje.legend(fontsize=8)
+    terminar(fig, "figura_01_tasas.png")
+
+    fig, eje = plt.subplots(figsize=(10, 5))
+    for u, g in panel.groupby("unidad"):
+        eje.plot(fechas(g["periodo"]), g["spread"], label=u)
+    eje.set_title("Spread sobre la tasa de referencia")
+    eje.set_ylabel("Puntos porcentuales")
+    eje.legend(fontsize=8)
+    terminar(fig, "figura_02_spread.png")
+
+    fig, eje = plt.subplots(figsize=(10, 5))
+    t = tabla_traspaso[tabla_traspaso["unidad"] != "PANEL"]
+    eje.barh(t["unidad"], t["traspaso_acumulado"], xerr=1.96 * t["error_estandar"])
+    eje.axvline(1, color="gray", linestyle="--")
+    eje.set_title(f"Traspaso acumulado a {REZAGOS} meses (IC 95 %)")
+    terminar(fig, "figura_03_traspaso.png")
+
+    fig, eje = plt.subplots(figsize=(7, 6))
+    imagen = eje.imshow(corr, vmin=-1, vmax=1, cmap="RdBu_r")
+    eje.set_xticks(range(len(corr)), corr.columns, rotation=45, ha="right")
+    eje.set_yticks(range(len(corr)), corr.index)
+    for i in range(len(corr)):
+        for j in range(len(corr)):
+            eje.text(j, i, f"{corr.iat[i, j]:.2f}", ha="center", va="center", fontsize=9)
+    fig.colorbar(imagen)
+    eje.set_title("Correlación de Pearson")
+    terminar(fig, "figura_04_correlacion.png")
+
+
+def main():
+    configurar_log()
+    logger.info("Inicio 04_analisis")
+    panel = pd.read_csv(BASE / "datos_procesados" / f"datos_procesados_{CODIGO_MATRICULA}.csv")
+    columnas = ["periodo", "tasa_ref", "bono_10y", "pendiente_curva", "morosidad"]
+    mensual = panel[columnas].drop_duplicates("periodo").sort_values("periodo").reset_index(drop=True)
+    corr = descriptivos(panel, mensual)
+    estacionariedad(panel, mensual)
+    tabla = modelos(panel, mensual)
+    figuras(panel, mensual, corr, tabla)
+    logger.info("Fin 04_analisis")
 
 
 if __name__ == "__main__":
-    ejecutar_analisis()
+    main()

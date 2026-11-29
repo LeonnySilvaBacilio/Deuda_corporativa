@@ -20,3 +20,17 @@
 - Mensaje: robots.txt no permite el acceso
 - robots.txt: HTTP 200
 - Captura de pantalla: (adjuntar)
+
+## 2026-11-29 00:43:30
+- URL: https://www.sbs.gob.pe/app/pp/EstadisticasSAEEPortal/Paginas/TIActivaTipoCreditoEmpresa.aspx?tip=B
+- Código HTTP: robots.txt
+- Mensaje: robots.txt no permite el acceso
+- robots.txt: HTTP 200
+- Captura de pantalla: (adjuntar)
+
+## 2026-11-29 00:45:24
+- URL: https://www.sbs.gob.pe/app/pp/EstadisticasSAEEPortal/Paginas/TIActivaTipoCreditoEmpresa.aspx?tip=B
+- Código HTTP: robots.txt
+- Mensaje: robots.txt no permite el acceso
+- robots.txt: HTTP 200
+- Captura de pantalla: (adjuntar)

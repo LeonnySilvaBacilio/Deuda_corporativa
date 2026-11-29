@@ -1,0 +1,19 @@
+serie,forma,adf,p_valor
+tasa_corp: Corporativos | Hasta 360 días,nivel,-3.0021931297786657,0.03469009652376106
+tasa_corp: Corporativos | Hasta 360 días,diferencia,-3.5601762316874153,0.006569635618939355
+tasa_corp: Corporativos | Más de 360 días,nivel,-3.183516289325619,0.020958868205256678
+tasa_corp: Corporativos | Más de 360 días,diferencia,-2.5971476696952336,0.09358822029119246
+tasa_corp: Grandes empresas | Hasta 360 días,nivel,-3.6948423717526677,0.004186288459494657
+tasa_corp: Grandes empresas | Hasta 360 días,diferencia,-2.7534873155177384,0.0652310522035496
+tasa_corp: Grandes empresas | Más de 360 días,nivel,-1.302048372189755,0.6282346606210865
+tasa_corp: Grandes empresas | Más de 360 días,diferencia,-9.059674457523936,4.5992872992321144e-15
+tasa_corp: Medianas empresas | Hasta 360 días,nivel,-3.024744755602256,0.03264728281367826
+tasa_corp: Medianas empresas | Hasta 360 días,diferencia,-3.5575890909313164,0.006625558650065775
+tasa_corp: Medianas empresas | Más de 360 días,nivel,-1.9871742335272145,0.29222491089252545
+tasa_corp: Medianas empresas | Más de 360 días,diferencia,-4.811331461502115,5.1735438529147184e-05
+tasa_ref,nivel,-3.181699497825733,0.021068723956502663
+tasa_ref,diferencia,-2.7985128142439204,0.058486516187209216
+pendiente_curva,nivel,-2.3680863127867418,0.1509471058902635
+pendiente_curva,diferencia,-10.254361065151937,4.400763879681713e-18
+morosidad,nivel,-1.9438746662606632,0.31171072665792915
+morosidad,diferencia,-2.562547283819419,0.10098764530043308

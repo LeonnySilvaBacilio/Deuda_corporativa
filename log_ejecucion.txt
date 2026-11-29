@@ -555,3 +555,152 @@
 2026-11-28 22:35:38,555 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_03_dispersion_morosidad_spread.png
 2026-11-28 22:35:38,799 | Guardado /content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO/salidas/grafico_04_heatmap_correlacion_panel.png
 2026-11-28 22:35:38,800 | Fin Script 04: Ejecución completada.
+2026-11-29 00:34:04,671 | Inicio Script 03: Limpieza y Procesamiento (sin imputación)
+2026-11-29 00:34:04,672 | Cargando BCRP desde: datos_crudos_bcrp_2024200528.csv
+2026-11-29 00:34:04,909 | Archivos de morosidad SBS detectados: 192
+2026-11-29 00:34:07,100 | Archivos de tasas corporativas SBS detectados: 0
+2026-11-29 00:34:07,100 | Sin archivos en sbs_tasas; tasa_corp quedará como NaN (sin imputar).
+2026-11-29 00:34:07,117 | Exportado datos_procesados_macro.csv | filas=192 | sha256=607232fae19703736680f52685ad59fbe15c5d04be3774f1c8f04d35161ed5ff
+2026-11-29 00:34:07,125 | Duplicados (periodo, banco) eliminados en panel: 0
+2026-11-29 00:34:07,127 | Filas vacías eliminadas en panel: 0
+2026-11-29 00:34:07,131 | Filtro IQR: 1686 -> 1424 filas
+2026-11-29 00:34:07,149 | Exportado datos_procesados_panel.csv | filas=1424 | sha256=0fb62ca32d3581d26435ccccb99c42cd05c4f4a21561297b0d1a962d4f2e2171
+2026-11-29 00:34:07,150 | Fin Script 03: Limpieza y Procesamiento
+2026-11-29 00:43:26,771 | Inicio 02_scraping_web | modo=descargar_tasas | 2010-01-01 a 2025-12-31
+2026-11-29 00:43:30,603 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-29 00:43:30,607 | Incidencia registrada en incidencias_fuente.md
+2026-11-29 00:43:30,607 | DETENIDO por restricción de la fuente: robots.txt no permite la ruta
+2026-11-29 00:45:17,951 | Inicio 02_scraping_web | modo=descargar_tasas | 2010-01-01 a 2025-12-31
+2026-11-29 00:45:24,687 | robots.txt rechazado: HTTP 200 | https://www.sbs.gob.pe
+2026-11-29 00:45:24,691 | Incidencia registrada en incidencias_fuente.md
+2026-11-29 00:45:24,691 | DETENIDO por restricción de la fuente: robots.txt no permite la ruta
+2026-11-29 00:57:42,669 | Inicio extracción BCRP | autor=Leonny Yuveli Silva Bacilio (2024200528) | periodo=2010-01-01 a 2025-12-31
+2026-11-29 00:57:42,670 | === EXTRACCIÓN DE SERIES DIARIAS ===
+2026-11-29 00:57:43,914 | API BCRP | serie=PD12301MD | tramo=2010-1-1/2010-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:45,418 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:46,122 | API BCRP | serie=PD12301MD | tramo=2011-1-1/2011-12-31 | HTTP=200 | filas=260
+2026-11-29 00:57:47,624 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:48,020 | API BCRP | serie=PD12301MD | tramo=2012-1-1/2012-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:49,522 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:49,929 | API BCRP | serie=PD12301MD | tramo=2013-1-1/2013-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:51,431 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:51,825 | API BCRP | serie=PD12301MD | tramo=2014-1-1/2014-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:53,326 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:53,731 | API BCRP | serie=PD12301MD | tramo=2015-1-1/2015-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:55,233 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:55,628 | API BCRP | serie=PD12301MD | tramo=2016-1-1/2016-12-31 | HTTP=200 | filas=261
+2026-11-29 00:57:57,129 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:57,537 | API BCRP | serie=PD12301MD | tramo=2017-1-1/2017-12-31 | HTTP=200 | filas=260
+2026-11-29 00:57:59,039 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:57:59,433 | API BCRP | serie=PD12301MD | tramo=2018-1-1/2018-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:00,935 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:01,342 | API BCRP | serie=PD12301MD | tramo=2019-1-1/2019-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:02,847 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:03,251 | API BCRP | serie=PD12301MD | tramo=2020-1-1/2020-12-31 | HTTP=200 | filas=262
+2026-11-29 00:58:04,753 | Procesada tasa_referencia_d (PD12301MD, diaria): 262 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:05,156 | API BCRP | serie=PD12301MD | tramo=2021-1-1/2021-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:06,657 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:07,052 | API BCRP | serie=PD12301MD | tramo=2022-1-1/2022-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:08,554 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:08,971 | API BCRP | serie=PD12301MD | tramo=2023-1-1/2023-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:10,473 | Procesada tasa_referencia_d (PD12301MD, diaria): 260 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:10,875 | API BCRP | serie=PD12301MD | tramo=2024-1-1/2024-12-31 | HTTP=200 | filas=262
+2026-11-29 00:58:12,377 | Procesada tasa_referencia_d (PD12301MD, diaria): 262 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:12,786 | API BCRP | serie=PD12301MD | tramo=2025-1-1/2025-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:14,289 | Procesada tasa_referencia_d (PD12301MD, diaria): 261 filas | serie_oficial='Tasas de interés - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:14,977 | API BCRP | serie=PD31893DD | tramo=2010-1-1/2010-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:16,479 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:16,886 | API BCRP | serie=PD31893DD | tramo=2011-1-1/2011-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:18,388 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:18,791 | API BCRP | serie=PD31893DD | tramo=2012-1-1/2012-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:20,292 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:20,698 | API BCRP | serie=PD31893DD | tramo=2013-1-1/2013-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:22,199 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:22,593 | API BCRP | serie=PD31893DD | tramo=2014-1-1/2014-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:24,095 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:24,496 | API BCRP | serie=PD31893DD | tramo=2015-1-1/2015-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:25,999 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:26,400 | API BCRP | serie=PD31893DD | tramo=2016-1-1/2016-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:27,905 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:28,329 | API BCRP | serie=PD31893DD | tramo=2017-1-1/2017-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:29,831 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:30,263 | API BCRP | serie=PD31893DD | tramo=2018-1-1/2018-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:31,772 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:32,177 | API BCRP | serie=PD31893DD | tramo=2019-1-1/2019-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:33,679 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:34,095 | API BCRP | serie=PD31893DD | tramo=2020-1-1/2020-12-31 | HTTP=200 | filas=262
+2026-11-29 00:58:35,597 | Procesada bono_10y_d (PD31893DD, diaria): 262 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:36,001 | API BCRP | serie=PD31893DD | tramo=2021-1-1/2021-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:37,505 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:37,904 | API BCRP | serie=PD31893DD | tramo=2022-1-1/2022-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:39,406 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:39,810 | API BCRP | serie=PD31893DD | tramo=2023-1-1/2023-12-31 | HTTP=200 | filas=260
+2026-11-29 00:58:41,312 | Procesada bono_10y_d (PD31893DD, diaria): 260 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:41,706 | API BCRP | serie=PD31893DD | tramo=2024-1-1/2024-12-31 | HTTP=200 | filas=262
+2026-11-29 00:58:43,208 | Procesada bono_10y_d (PD31893DD, diaria): 262 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:43,612 | API BCRP | serie=PD31893DD | tramo=2025-1-1/2025-12-31 | HTTP=200 | filas=261
+2026-11-29 00:58:45,114 | Procesada bono_10y_d (PD31893DD, diaria): 261 filas | serie_oficial='Tasas de interés - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:45,115 | === EXTRACCIÓN DE SERIES MENSUALES ===
+2026-11-29 00:58:45,518 | API BCRP | serie=PD04722MM | tramo=2010-1/2025-12 | HTTP=200 | filas=192
+2026-11-29 00:58:47,020 | Procesada tasa_referencia_m (PD04722MM, mensual): 192 filas | serie_oficial='Tasas de interés del Banco Central de Reserva - Tasa de Referencia de la Política Monetaria'
+2026-11-29 00:58:47,410 | API BCRP | serie=PD31895MM | tramo=2010-1/2025-12 | HTTP=200 | filas=192
+2026-11-29 00:58:48,912 | Procesada bono_10y_m (PD31895MM, mensual): 192 filas | serie_oficial='Tasas de interés de bonos del gobierno peruano - Rendimiento del Bono del gobierno peruano a 10 años (en S/)'
+2026-11-29 00:58:49,320 | API BCRP | serie=PN07801NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:58:50,822 | Procesada tasa_corporativos_hasta360 (PN07801NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Hasta 360 días - Corporativos'
+2026-11-29 00:58:51,223 | API BCRP | serie=PN07802NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:58:52,725 | Procesada tasa_grandes_hasta360 (PN07802NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Hasta 360 días - Grandes Empresas'
+2026-11-29 00:58:53,123 | API BCRP | serie=PN07803NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:58:54,624 | Procesada tasa_medianas_hasta360 (PN07803NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Hasta 360 días - Medianas Empresas'
+2026-11-29 00:58:55,017 | API BCRP | serie=PN07804NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:58:56,518 | Procesada tasa_corporativos_mas360 (PN07804NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Mayor a 360 días - Corporativos'
+2026-11-29 00:58:56,919 | API BCRP | serie=PN07805NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:58:58,420 | Procesada tasa_grandes_mas360 (PN07805NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Mayor a 360 días - Grandes Empresas'
+2026-11-29 00:58:58,815 | API BCRP | serie=PN07806NM | tramo=2010-1/2025-12 | HTTP=200 | filas=185
+2026-11-29 00:59:00,316 | Procesada tasa_medianas_mas360 (PN07806NM, mensual): 185 filas | serie_oficial='Tasas de interés activas y pasivas promedio de las empresas bancarias en MN (términos efectivos anuales) - Activas - Préstamos Mayor a 360 días - Medianas Empresas'
+2026-11-29 00:59:00,321 | Observaciones del panel (segmento-plazo x mes) = 1110
+2026-11-29 00:59:00,374 | Extracción BCRP finalizada | total_filas=9842 | archivo=datos_crudos_2024200528.csv
+2026-11-29 01:04:44,285 | Inicio 02_scraping_web | 2010-01-01 a 2025-12-31
+2026-11-29 01:04:45,527 | Resumen morosidad: {'ya_existe': 192} | meses esperados=192
+2026-11-29 01:05:04,714 | Inicio 03_limpieza_datos
+2026-11-29 01:05:04,788 | BCRP: datos_crudos_2024200528.csv | filas mensuales=1494
+2026-11-29 01:05:11,945 | SBS morosidad: meses leídos=143 | con problema=42
+2026-11-29 01:05:11,945 | Meses con problema: ['2010-08', '2010-09', '2010-10', '2010-11', '2010-12', '2011-01', '2011-02', '2011-03', '2011-04', '2011-05', '2011-06', '2011-07', '2011-08', '2011-09', '2011-10', '2011-11', '2011-12', '2012-01', '2012-02', '2012-03', '2012-04', '2012-05', '2012-06', '2012-07', '2012-08', '2012-09', '2012-10', '2012-11', '2012-12', '2013-01', '2013-02', '2013-04', '2013-05', '2013-06', '2013-07', '2013-08', '2013-09', '2013-10', '2013-11', '2014-01', '2014-02', '2014-03']
+2026-11-29 01:05:11,945 | Detalle del primero (2010-08): no se halló la fila total o la columna 'criterio contable':
+                               0                              1                              2                              3                              4                              5
+1  Ratios de Morosidad según ...                            NaN                            NaN                            NaN                            NaN                            NaN
+2            2010-08-31 00:00:00                            NaN                            NaN                            NaN                            NaN                            NaN
+5                       Empresas     Porcentaje de créditos con                            NaN                            NaN                            NaN  Morosidad según criterio c...
+6                            NaN  Más de 30 días de incumpli...  Más de 60 días de incumpli...  Más de 90 días de incumpli...  Más de 120 días de incumpl...                            NaN
+9                 B. Continental                       2.645833                       1.851616                       1.231541                       1.128855                           1.42
+2026-11-29 01:05:35,612 | Inicio 04_analisis
+2026-11-29 01:08:12,619 | Inicio 03_limpieza_datos
+2026-11-29 01:08:12,660 | BCRP: datos_crudos_2024200528.csv | filas mensuales=1494
+2026-11-29 01:08:17,930 | SBS morosidad: meses leídos=185 | con problema=0
+2026-11-29 01:08:18,035 | Filas=1110 | completas=1110 | columnas=11
+2026-11-29 01:08:18,037 | Faltantes por columna: {}
+2026-11-29 01:08:18,040 | Atípicos marcados=109
+2026-11-29 01:08:18,046 | SHA-256 datos_procesados_2024200528.csv: 45d42445bcfa350f6d7b9e699a0e0ec6eabe1d4396b207b53605d15cc86e20fd
+2026-11-29 01:08:59,098 | Inicio 04_analisis
+2026-11-29 01:08:59,122 | tabla_01_descriptivos.csv | filas=10
+2026-11-29 01:08:59,134 | tabla_02_correlacion.csv | filas=5
+2026-11-29 01:08:59,238 | tabla_03_raiz_unitaria.csv | filas=18
+2026-11-29 01:08:59,297 | tabla_04_cointegracion.csv | filas=6
+2026-11-29 01:08:59,358 | tabla_05_panel.csv | filas=9
+2026-11-29 01:08:59,434 | tabla_06_traspaso.csv | filas=7
+2026-11-29 01:08:59,914 | Figura figura_01_tasas.png
+2026-11-29 01:09:00,188 | Figura figura_02_spread.png
+2026-11-29 01:09:00,357 | Figura figura_03_traspaso.png
+2026-11-29 01:09:00,634 | Figura figura_04_correlacion.png
+2026-11-29 01:09:00,634 | Fin 04_analisis
+2026-11-29 01:09:59,740 | Inicio 04_analisis
+2026-11-29 01:09:59,765 | tabla_01_descriptivos.csv | filas=10
+2026-11-29 01:09:59,779 | tabla_02_correlacion.csv | filas=5
+2026-11-29 01:09:59,885 | tabla_03_raiz_unitaria.csv | filas=18
+2026-11-29 01:09:59,945 | tabla_04_cointegracion.csv | filas=6
+2026-11-29 01:10:00,004 | tabla_05_panel.csv | filas=9
+2026-11-29 01:10:00,083 | tabla_06_traspaso.csv | filas=7
+2026-11-29 01:10:00,545 | Figura figura_01_tasas.png
+2026-11-29 01:10:00,832 | Figura figura_02_spread.png
+2026-11-29 01:10:01,016 | Figura figura_03_traspaso.png
+2026-11-29 01:10:01,270 | Figura figura_04_correlacion.png
+2026-11-29 01:10:01,270 | Fin 04_analisis

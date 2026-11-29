@@ -1,431 +1,201 @@
 # Leonny Yuveli Silva Bacilio
 # 2024200528
 # Tema N.º 58: Costo de la deuda corporativa en el Perú y su relación con la tasa de referencia
-# Fecha de procesamiento: 2026-11-28
+# Fecha de extracción: 2026-11-28
 """
-Script 03: Limpieza, consolidación y preparación de bases (2010-2025).
+Script 03: limpieza y unión de las fuentes.
 
-Documentación metodológica y de integridad de datos:
-- NO hubo imputación, interpolación ni relleno artificial de datos faltantes en ninguna serie.
-- El recorte del panel principal al periodo 2016-2025 se debe exclusivamente a la
-  disponibilidad de la fuente oficial: la SBS publica tasas activas por tipo de crédito
-  y tamaño de empresa recién desde noviembre de 2015, por lo que el panel se delimita
-  a 2016-2025 sobre la base de los archivos en datos_crudos/sbs_tasas.
-- El dataset macro complementario abarca 2010-2025 con las series del BCRP (Tasa de
-  Referencia y Bono 10Y) y la morosidad bancaria de la SBS (cuadro B-220512, 192 meses).
-
-Salidas generadas en /datos_procesados:
-- datos_procesados_panel.csv (2016-2025)
-- datos_procesados_macro.csv (2010-2025)
+Panel: unidad = segmento x plazo (6 unidades), tiempo = mes (agosto 2010 a diciembre 2025).
+Llave de unión: periodo (AAAA-MM).
+Fuentes: BCRP (tasas corporativas, referencia, bono 10 años) y SBS (morosidad de la banca múltiple).
+No se imputa ni interpola. Los atípicos se marcan, no se eliminan.
 """
 import hashlib
 import logging
 import re
+import unicodedata
+from datetime import datetime
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-# ---------- Parámetros congelados ----------
-PERIODO_MIN_MACRO = "2010-01"
-PERIODO_MAX_MACRO = "2025-12"
-PERIODO_MIN_PANEL = "2016-01"
-PERIODO_MAX_PANEL = "2025-12"
+PERIODO_INICIO = "2010-08"  # primer mes publicado de las tasas por segmento
+PERIODO_FIN = "2025-12"
 CODIGO_MATRICULA = "2024200528"
 
-# ---------- Rutas relativas al proyecto ----------
 if "__file__" in globals():
     BASE = Path(__file__).resolve().parents[1]
-elif "RUTAS_PROYECTO" in globals():
-    BASE = Path(RUTAS_PROYECTO["carpeta_3"])
 else:
-    BASE = Path(
-        "/content/drive/MyDrive/LEONNY YUVELI SILVA BACILIO/"
-        "3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO"
-    )
+    BASE = Path("drive/MyDrive/LEONNY YUVELI SILVA BACILIO/"
+                "3_Base de datos y codigo_LEONNY YUVELI SILVA BACILIO")
+CRUDOS = BASE / "datos_crudos"
+PROCESADOS = BASE / "datos_procesados"
 
-CRUDOS_DIR = BASE / "datos_crudos"
-MOROSIDAD_DIR = CRUDOS_DIR / "sbs_morosidad"
-TASAS_DIR = CRUDOS_DIR / "sbs_tasas"
-PROCESADOS_DIR = BASE / "datos_procesados"
-LOG_PATH = BASE / "log_ejecucion.txt"
-
-MESES_ES = {
-    "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
-    "jul": 7, "ago": 8, "set": 9, "sep": 9, "oct": 10, "nov": 11, "dic": 12,
+# Variable del Script 01 -> (segmento, plazo)
+UNIDADES = {
+    "tasa_corporativos_hasta360": ("Corporativos", "Hasta 360 días"),
+    "tasa_corporativos_mas360": ("Corporativos", "Más de 360 días"),
+    "tasa_grandes_hasta360": ("Grandes empresas", "Hasta 360 días"),
+    "tasa_grandes_mas360": ("Grandes empresas", "Más de 360 días"),
+    "tasa_medianas_hasta360": ("Medianas empresas", "Hasta 360 días"),
+    "tasa_medianas_mas360": ("Medianas empresas", "Más de 360 días"),
 }
+MESES = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+         "jul": 7, "ago": 8, "set": 9, "sep": 9, "oct": 10, "nov": 11, "dic": 12}
+
+# La SBS cambió el rótulo de la fila del total entre 2013 y 2014
+FILAS_TOTAL = r"total banca multiple|total empresas bancarias"
+
+logger = logging.getLogger("limpieza_03")
 
 
-def configurar_logger() -> logging.Logger:
-    PROCESADOS_DIR.mkdir(parents=True, exist_ok=True)
-    logger = logging.getLogger("limpieza_03_2024200528")
+def configurar_log():
+    PROCESADOS.mkdir(parents=True, exist_ok=True)
     logger.setLevel(logging.INFO)
-    logger.propagate = False
     if not logger.handlers:
-        fmt = logging.Formatter("%(asctime)s | %(message)s")
-        fh = logging.FileHandler(LOG_PATH, encoding="utf-8")
-        fh.setFormatter(fmt)
-        ch = logging.StreamHandler()
-        ch.setFormatter(fmt)
-        logger.addHandler(fh)
-        logger.addHandler(ch)
-    return logger
+        formato = logging.Formatter("%(asctime)s | %(message)s")
+        for h in (logging.FileHandler(BASE / "log_ejecucion.txt", encoding="utf-8"),
+                  logging.StreamHandler()):
+            h.setFormatter(formato)
+            logger.addHandler(h)
 
 
-logger = configurar_logger()
+def periodo_bcrp(texto):
+    """'Ago.2010' -> '2010-08'."""
+    m = re.fullmatch(r"([A-Za-z]{3})\.(\d{4})", str(texto).strip())
+    if not m or m.group(1).lower() not in MESES:
+        raise ValueError(f"Fecha mensual no reconocida: {texto!r}")
+    return f"{m.group(2)}-{MESES[m.group(1).lower()]:02d}"
 
 
-def sha256_archivo(ruta: Path) -> str:
-    return hashlib.sha256(ruta.read_bytes()).hexdigest()
+def cargar_bcrp():
+    ruta = CRUDOS / f"datos_crudos_{CODIGO_MATRICULA}.csv"
+    df = pd.read_csv(ruta)
+    df = df[df["frecuencia"] == "mensual"].copy()
+    df["periodo"] = df["fecha"].map(periodo_bcrp)
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")  # "n.d." queda vacío
+    ancho = df.pivot(index="periodo", columns="variable", values="valor")
+    faltan = [v for v in [*UNIDADES, "tasa_referencia_m", "bono_10y_m"] if v not in ancho.columns]
+    if faltan:
+        raise ValueError(f"Faltan series en {ruta.name}: {faltan}")
+    logger.info(f"BCRP: {ruta.name} | filas mensuales={len(df)}")
+    return ancho
 
 
-def leer_excel_respaldo(ruta: Path) -> dict:
-    ext = ruta.suffix.lower()
-    motores = ["calamine"] + (["xlrd"] if ext == ".xls" else ["openpyxl"])
-    ultimo_err = None
-    for motor in motores:
+def normalizar(texto):
+    """Minúsculas, sin tildes y con espacios simples."""
+    t = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
+    return " ".join(t.lower().split())
+
+
+def leer_morosidad(ruta):
+    """Morosidad (criterio contable SBS) de la fila del total de la banca en un archivo."""
+    libro = pd.read_excel(ruta, sheet_name=None, header=None, engine="calamine")
+    for hoja in libro.values():
+        textos = hoja.apply(lambda col: col.map(normalizar))
+        filas_total = [i for i in range(len(hoja))
+                       if textos.iloc[i].str.contains(FILAS_TOTAL).any()]
+        if not filas_total:
+            continue
+        i = filas_total[0]
+        # La columna se ubica por su encabezado, nunca por posición fija
+        columnas = [j for j in range(hoja.shape[1])
+                    if textos.iloc[:i, j].str.contains("criterio contable").any()]
+        if len(columnas) != 1:
+            break
+        valor = pd.to_numeric(hoja.iat[i, columnas[0]], errors="coerce")
+        if pd.isna(valor) or not 0 < valor < 100:
+            raise ValueError(f"valor no válido: {hoja.iat[i, columnas[0]]!r}")
+        fechas = [v for v in hoja.head(6).values.ravel() if isinstance(v, datetime) and not pd.isna(v)]
+        return float(valor), (f"{fechas[0]:%Y-%m}" if fechas else None)
+    vista = next(iter(libro.values())).head(10).dropna(how="all").to_string(max_colwidth=30)
+    raise ValueError(f"no se halló la fila total o la columna 'criterio contable':\n{vista}")
+
+
+def cargar_morosidad():
+    datos, errores = {}, []
+    for p in pd.period_range(PERIODO_INICIO, PERIODO_FIN, freq="M"):
+        periodo = str(p)
+        archivos = sorted((CRUDOS / "sbs_morosidad").glob(f"B-220512_{p.year}{p.month:02d}*.xls*"))
+        if not archivos:
+            errores.append((periodo, "archivo ausente"))
+            continue
         try:
-            return pd.read_excel(ruta, sheet_name=None, header=None, engine=motor)
-        except Exception as exc:
-            ultimo_err = exc
-    raise ultimo_err
+            valor, fecha_interna = leer_morosidad(archivos[-1])
+            if fecha_interna and fecha_interna != periodo:
+                logger.info(f"AVISO {archivos[-1].name}: el contenido indica {fecha_interna}")
+            datos[periodo] = valor
+        except Exception as e:
+            errores.append((periodo, str(e)))
+    logger.info(f"SBS morosidad: meses leídos={len(datos)} | con problema={len(errores)}")
+    if errores:
+        logger.info(f"Meses con problema: {[p for p, _ in errores]}")
+        logger.info(f"Detalle del primero ({errores[0][0]}): {errores[0][1]}")
+        raise SystemExit("Revise la lectura de morosidad antes de continuar (no se imputa).")
+    return pd.Series(datos, name="morosidad")
 
 
-def localizar_csv_bcrp() -> Path:
-    candidatos = [
-        CRUDOS_DIR / f"datos_crudos_bcrp_{CODIGO_MATRICULA}.csv",
-        CRUDOS_DIR / "datos_crudos_bcrp_consolidado.csv",
-    ]
-    for c in candidatos:
-        if c.exists():
-            return c
-    raise FileNotFoundError(f"No se encontró el CSV del BCRP en {CRUDOS_DIR}.")
-
-
-def normalizar_periodo(valor) -> str | None:
-    """Convierte fechas tipo '01.Ene.10', 'Ene.10', '2010-01-01' o '01/01/2010' a 'YYYY-MM'."""
-    if pd.isna(valor):
-        return None
-    s = str(valor).strip()
-
-    # Formato DD.Mes.AA o DD.Mes.AAAA (ej. 01.Ene.10)
-    m_dma_es = re.match(r"^\d{1,2}[./-]([A-Za-z]{3})[./-](\d{2,4})$", s)
-    if m_dma_es:
-        mes = MESES_ES.get(m_dma_es.group(1).lower())
-        anio_raw = int(m_dma_es.group(2))
-        anio = 2000 + anio_raw if anio_raw < 100 else anio_raw
-        if mes:
-            return f"{anio:04d}-{mes:02d}"
-
-    # Formato Mes.AA o Mes.AAAA (ej. Ene.10)
-    m_ma_es = re.match(r"^([A-Za-z]{3})\.?[-/ ]?(\d{2,4})$", s)
-    if m_ma_es:
-        mes = MESES_ES.get(m_ma_es.group(1).lower())
-        anio_raw = int(m_ma_es.group(2))
-        anio = 2000 + anio_raw if anio_raw < 100 else anio_raw
-        if mes:
-            return f"{anio:04d}-{mes:02d}"
-
-    # Formato YYYY-MM o YYYY/MM o YYYY-MM-DD
-    m_iso = re.match(r"^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$", s)
-    if m_iso:
-        anio, mes = int(m_iso.group(1)), int(m_iso.group(2))
-        if 1 <= mes <= 12:
-            return f"{anio:04d}-{mes:02d}"
-
-    # Formato DD/MM/YYYY
-    m_dmy = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", s)
-    if m_dmy:
-        mes, anio = int(m_dmy.group(2)), int(m_dmy.group(3))
-        if 1 <= mes <= 12:
-            return f"{anio:04d}-{mes:02d}"
-
-    dt = pd.to_datetime(s, errors="coerce")
-    if pd.notna(dt):
-        return f"{dt.year:04d}-{dt.month:02d}"
-    return None
-
-
-def parsear_numero(valor) -> float | None:
-    if pd.isna(valor):
-        return None
-    if isinstance(valor, (int, float, np.number)):
-        val = float(valor)
-        return val if np.isfinite(val) else None
-    s = str(valor).strip().replace("%", "").replace(" ", "")
-    if not s or s.lower() in ("n.d.", "nd", "s.d.", "-", "--", "nan", "none"):
-        return None
-    if "," in s and "." in s:
-        if s.rfind(",") > s.rfind("."):
-            s = s.replace(".", "").replace(",", ".")
-        else:
-            s = s.replace(",", "")
-    elif "," in s:
-        s = s.replace(",", ".")
-    num = pd.to_numeric(s, errors="coerce")
-    return float(num) if pd.notna(num) and np.isfinite(num) else None
-
-
-def clasificar_serie_bcrp(fila: pd.Series) -> str | None:
-    texto = " ".join(
-        str(fila.get(k, "") or "").lower()
-        for k in ("variable", "codigo_serie", "nombre_oficial_serie")
-    )
-    if "ref" in texto or "pd04722mm" in texto or "pd12301md" in texto:
-        return "tasa_ref"
-    if "bono" in texto or "10y" in texto or "10" in texto:
-        return "bono_10y"
-    return None
-
-
-def cargar_bcrp_mensual() -> pd.DataFrame:
-    """Carga el CSV largo del BCRP (2010-2025) y genera serie mensual por variable."""
-    ruta_bcrp = localizar_csv_bcrp()
-    logger.info(f"Cargando BCRP desde: {ruta_bcrp.name}")
-    df = pd.read_csv(ruta_bcrp)
-    df.columns = [str(c).strip().lower() for c in df.columns]
-
-    df["periodo"] = df["fecha"].apply(normalizar_periodo)
-    df["val_num"] = df["valor"].apply(parsear_numero)
-    df = df.dropna(subset=["periodo", "val_num"])
-
-    df["serie_canonica"] = df.apply(clasificar_serie_bcrp, axis=1)
-    df = df.dropna(subset=["serie_canonica"])
-
-    # Si existe frecuencia mensual ('mensual' o 'm'), priorizarla; si no, usar disponible
-    if "frecuencia" in df.columns:
-        df["freq_norm"] = df["frecuencia"].astype(str).str.strip().str.lower()
-        partes = []
-        for serie_nombre, grp in df.groupby("serie_canonica"):
-            mensuales = grp[grp["freq_norm"].str.startswith("men") | (grp["freq_norm"] == "m")]
-            base_grp = mensuales if not mensuales.empty else grp
-            agg = base_grp.groupby("periodo", as_index=False)["val_num"].mean()
-            agg = agg.rename(columns={"val_num": serie_nombre})
-            partes.append(agg)
-        if not partes:
-            mensual = pd.DataFrame(columns=["periodo", "tasa_ref", "bono_10y"])
-        else:
-            mensual = partes[0]
-            for p in partes[1:]:
-                mensual = pd.merge(mensual, p, on="periodo", how="outer")
-    else:
-        mensual = df.pivot_table(
-            index="periodo", columns="serie_canonica", values="val_num", aggfunc="mean"
-        ).reset_index()
-
-    for col in ("tasa_ref", "bono_10y"):
-        if col not in mensual.columns:
-            mensual[col] = np.nan
-
-    mensual = mensual[
-        (mensual["periodo"] >= PERIODO_MIN_MACRO) & (mensual["periodo"] <= PERIODO_MAX_MACRO)
-    ].sort_values("periodo").reset_index(drop=True)
-    return mensual[["periodo", "tasa_ref", "bono_10y"]]
-
-
-def extraer_entidad_y_valor_excel(ruta: Path, nombre_variable: str, periodo_defecto: str) -> list[dict]:
-    libro = leer_excel_respaldo(ruta)
-    registros = []
-    for _, hoja in libro.items():
-        limpia = hoja.dropna(how="all")
-        if limpia.empty:
-            continue
-        periodo_hoja = periodo_defecto
-        for val in limpia.head(10).values.ravel():
-            if pd.notna(val):
-                m_f = re.search(r"(\d{2}/\d{2}/\d{4})", str(val))
-                if m_f:
-                    p_norm = normalizar_periodo(m_f.group(1))
-                    if p_norm:
-                        periodo_hoja = p_norm
-                        break
-        for _, fila in limpia.iterrows():
-            no_nulos = [v for v in fila.tolist() if pd.notna(v)]
-            if len(no_nulos) < 2:
-                continue
-            etiqueta = str(no_nulos[0]).strip()
-            if len(etiqueta) < 3 or re.match(
-                r"^(cuadro|banca|empresa|total|promedio|fuente|nota|en %|ratio|tasa activa|tipo de cr[eé]dito|fecha|c[oó]digo)",
-                etiqueta.lower(),
-            ):
-                continue
-            for v in no_nulos[1:]:
-                num = parsear_numero(v)
-                if num is not None:
-                    registros.append({
-                        "periodo": periodo_hoja,
-                        "banco": re.sub(r"\s+", " ", etiqueta).upper(),
-                        nombre_variable: num,
-                    })
-                    break
-    return registros
-
-
-def cargar_morosidad_sbs() -> pd.DataFrame:
-    if not MOROSIDAD_DIR.exists():
-        return pd.DataFrame(columns=["periodo", "banco", "morosidad_sbs"])
-    archivos = sorted(list(MOROSIDAD_DIR.glob("*.xls")) + list(MOROSIDAD_DIR.glob("*.xlsx")))
-    archivos = [a for a in archivos if not a.name.startswith("_")]
-    logger.info(f"Archivos de morosidad SBS detectados: {len(archivos)}")
-    filas = []
-    for ruta in archivos:
-        m = re.search(r"_(\d{4})(\d{2})", ruta.stem) or re.search(r"(\d{4})[-_]?(\d{2})", ruta.stem)
-        if not m:
-            continue
-        periodo = f"{m.group(1)}-{m.group(2)}"
-        if PERIODO_MIN_MACRO <= periodo <= PERIODO_MAX_MACRO:
-            try:
-                filas.extend(extraer_entidad_y_valor_excel(ruta, "morosidad_sbs", periodo))
-            except Exception as exc:
-                logger.info(f"No se pudo parsear {ruta.name}: {type(exc).__name__}")
-    if not filas:
-        return pd.DataFrame(columns=["periodo", "banco", "morosidad_sbs"])
-    return (
-        pd.DataFrame(filas)
-        .groupby(["periodo", "banco"], as_index=False)["morosidad_sbs"]
-        .mean()
-        .sort_values(["periodo", "banco"])
-        .reset_index(drop=True)
-    )
-
-
-def cargar_tasas_corporativas_sbs() -> pd.DataFrame:
-    TASAS_DIR.mkdir(parents=True, exist_ok=True)
-    archivos = sorted(list(TASAS_DIR.glob("*.xls")) + list(TASAS_DIR.glob("*.xlsx")))
-    archivos = [a for a in archivos if not a.name.startswith("_")]
-    logger.info(f"Archivos de tasas corporativas SBS detectados: {len(archivos)}")
-    if not archivos:
-        logger.info("Sin archivos en sbs_tasas; tasa_corp quedará como NaN (sin imputar).")
-        return pd.DataFrame(columns=["periodo", "banco", "tasa_corp"])
-    filas = []
-    for ruta in archivos:
-        m = re.search(r"(\d{4})[-_]?(\d{2})", ruta.stem)
-        periodo_def = f"{m.group(1)}-{m.group(2)}" if m else "2016-01"
-        try:
-            for r in extraer_entidad_y_valor_excel(ruta, "tasa_corp", periodo_def):
-                if PERIODO_MIN_PANEL <= r["periodo"] <= PERIODO_MAX_PANEL:
-                    filas.append(r)
-        except Exception as exc:
-            logger.info(f"No se pudo parsear tasa {ruta.name}: {type(exc).__name__}")
-    if not filas:
-        return pd.DataFrame(columns=["periodo", "banco", "tasa_corp"])
-    return (
-        pd.DataFrame(filas)
-        .groupby(["periodo", "banco"], as_index=False)["tasa_corp"]
-        .mean()
-        .sort_values(["periodo", "banco"])
-        .reset_index(drop=True)
-    )
-
-
-def filtrar_outliers_iqr(df: pd.DataFrame, columnas: list[str]) -> pd.DataFrame:
-    out = df.copy()
-    antes = len(out)
-    for col in columnas:
-        if col not in out.columns:
-            continue
-        serie = out[col].dropna()
-        if len(serie) < 10:
-            continue
-        q1, q3 = serie.quantile(0.25), serie.quantile(0.75)
-        iqr = q3 - q1
-        if iqr == 0:
-            continue
-        lim_inf, lim_sup = q1 - 1.5 * iqr, q3 + 1.5 * iqr
-        out = out[out[col].isna() | ((out[col] >= lim_inf) & (out[col] <= lim_sup))].copy()
-    logger.info(f"Filtro IQR: {antes} -> {len(out)} filas")
-    return out
-
-
-def construir_macro(bcrp_df: pd.DataFrame, mor_df: pd.DataFrame) -> pd.DataFrame:
-    mor_mensual = (
-        mor_df.groupby("periodo", as_index=False)["morosidad_sbs"].mean().sort_values("periodo")
-        if not mor_df.empty
-        else pd.DataFrame(columns=["periodo", "morosidad_sbs"])
-    )
-    macro = pd.merge(bcrp_df, mor_mensual, on="periodo", how="outer")
-    macro = macro[
-        (macro["periodo"] >= PERIODO_MIN_MACRO) & (macro["periodo"] <= PERIODO_MAX_MACRO)
-    ].sort_values("periodo").reset_index(drop=True)
-    for col in ("tasa_ref", "bono_10y", "morosidad_sbs"):
-        if col not in macro.columns:
-            macro[col] = np.nan
-    macro["pendiente_curva"] = macro["bono_10y"] - macro["tasa_ref"]
-    macro = macro.dropna(subset=["tasa_ref", "bono_10y", "morosidad_sbs"], how="all").reset_index(drop=True)
-    return macro[["periodo", "tasa_ref", "bono_10y", "morosidad_sbs", "pendiente_curva"]]
-
-
-def construir_panel(bcrp_df: pd.DataFrame, mor_df: pd.DataFrame, tasas_df: pd.DataFrame) -> pd.DataFrame:
-    mor_panel = mor_df[
-        (mor_df["periodo"] >= PERIODO_MIN_PANEL) & (mor_df["periodo"] <= PERIODO_MAX_PANEL)
-    ].copy()
-    tasas_panel = tasas_df[
-        (tasas_df["periodo"] >= PERIODO_MIN_PANEL) & (tasas_df["periodo"] <= PERIODO_MAX_PANEL)
-    ].copy()
-
-    if mor_panel.empty and tasas_panel.empty:
-        return pd.DataFrame(
-            columns=[
-                "periodo", "banco", "tasa_corp", "morosidad_sbs",
-                "tasa_ref", "bono_10y", "spread", "pendiente_curva",
-            ]
-        )
-    if mor_panel.empty:
-        base_panel = tasas_panel.copy()
-        base_panel["morosidad_sbs"] = np.nan
-    elif tasas_panel.empty:
-        base_panel = mor_panel.copy()
-        base_panel["tasa_corp"] = np.nan
-    else:
-        base_panel = pd.merge(tasas_panel, mor_panel, on=["periodo", "banco"], how="outer")
-
-    panel = pd.merge(base_panel, bcrp_df, on="periodo", how="left")
-    panel = panel[
-        (panel["periodo"] >= PERIODO_MIN_PANEL) & (panel["periodo"] <= PERIODO_MAX_PANEL)
-    ].copy()
-
-    for col in ("tasa_corp", "morosidad_sbs", "tasa_ref", "bono_10y"):
-        if col not in panel.columns:
-            panel[col] = np.nan
-
+def construir_panel(bcrp, morosidad):
+    base = bcrp[(bcrp.index >= PERIODO_INICIO) & (bcrp.index <= PERIODO_FIN)]
+    partes = []
+    for variable, (segmento, plazo) in UNIDADES.items():
+        partes.append(pd.DataFrame({
+            "periodo": base.index, "unidad": f"{segmento} | {plazo}",
+            "segmento": segmento, "plazo": plazo,
+            "tasa_corp": base[variable].values,
+            "tasa_ref": base["tasa_referencia_m"].values,
+            "bono_10y": base["bono_10y_m"].values,
+        }))
+    panel = pd.concat(partes, ignore_index=True)
+    panel = panel.merge(morosidad.rename_axis("periodo").reset_index(),
+                        on="periodo", how="left", validate="many_to_one")
     panel["spread"] = panel["tasa_corp"] - panel["tasa_ref"]
     panel["pendiente_curva"] = panel["bono_10y"] - panel["tasa_ref"]
+    # Atípicos: regla 1.5 x IQR dentro de cada unidad; solo se marcan
+    q = panel.groupby("unidad")["spread"]
+    q1, q3 = q.transform("quantile", 0.25), q.transform("quantile", 0.75)
+    panel["atipico_spread"] = ((panel["spread"] < q1 - 1.5 * (q3 - q1)) |
+                               (panel["spread"] > q3 + 1.5 * (q3 - q1))).astype(int)
+    if panel.duplicated(["unidad", "periodo"]).any():
+        raise ValueError("Hay llaves unidad-periodo duplicadas")
+    return panel.sort_values(["unidad", "periodo"]).reset_index(drop=True)
 
-    antes_dup = len(panel)
-    panel = panel.drop_duplicates(subset=["periodo", "banco"]).reset_index(drop=True)
-    logger.info(f"Duplicados (periodo, banco) eliminados en panel: {antes_dup - len(panel)}")
 
-    vars_interes = ["tasa_corp", "morosidad_sbs", "tasa_ref", "bono_10y"]
-    antes_vacias = len(panel)
-    panel = panel.dropna(subset=vars_interes, how="all").reset_index(drop=True)
-    logger.info(f"Filas vacías eliminadas en panel: {antes_vacias - len(panel)}")
-
-    panel = filtrar_outliers_iqr(panel, ["tasa_corp", "morosidad_sbs", "spread", "pendiente_curva"])
-    return panel.sort_values(["periodo", "banco"]).reset_index(drop=True)[
-        [
-            "periodo", "banco", "tasa_corp", "morosidad_sbs",
-            "tasa_ref", "bono_10y", "spread", "pendiente_curva",
-        ]
+def escribir_diccionario():
+    bcrp = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/"
+    filas = [
+        ("periodo", "Mes de observación", "AAAA-MM", "Llave", "-"),
+        ("unidad", "Segmento y plazo del crédito", "texto", "Llave", "-"),
+        ("segmento", "Tipo de empresa deudora", "texto", "BCRP", bcrp),
+        ("plazo", "Plazo del préstamo", "texto", "BCRP", bcrp),
+        ("tasa_corp", "Tasa activa promedio en MN (TEA)", "% anual", "BCRP PN07801NM-PN07806NM", bcrp),
+        ("tasa_ref", "Tasa de referencia de política monetaria", "% anual", "BCRP PD04722MM", bcrp),
+        ("bono_10y", "Rendimiento del bono del gobierno a 10 años en S/", "% anual", "BCRP PD31895MM", bcrp),
+        ("morosidad", "Morosidad de la banca múltiple, criterio contable SBS (cartera total)", "%",
+         "SBS B-220512", "https://intranet2.sbs.gob.pe/estadistica/financiera/"),
+        ("spread", "tasa_corp - tasa_ref", "puntos porcentuales", "Cálculo propio", "-"),
+        ("pendiente_curva", "bono_10y - tasa_ref", "puntos porcentuales", "Cálculo propio", "-"),
+        ("atipico_spread", "1 si el spread está fuera de 1.5 IQR de su unidad", "0/1", "Cálculo propio", "-"),
     ]
+    lineas = ["# Diccionario de variables", "", "Frecuencia: mensual.", "",
+              "| Variable | Definición | Unidad | Fuente | URL o endpoint |", "|---|---|---|---|---|"]
+    lineas += ["| " + " | ".join(f) + " |" for f in filas]
+    (BASE / "diccionario_variables.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
-def ejecutar_limpieza() -> None:
-    logger.info("Inicio Script 03: Limpieza y Procesamiento (sin imputación)")
-    bcrp_df = cargar_bcrp_mensual()
-    mor_df = cargar_morosidad_sbs()
-    tasas_df = cargar_tasas_corporativas_sbs()
-
-    macro_df = construir_macro(bcrp_df, mor_df)
-    ruta_macro = PROCESADOS_DIR / "datos_procesados_macro.csv"
-    macro_df.to_csv(ruta_macro, index=False, encoding="utf-8")
-    logger.info(f"Exportado {ruta_macro.name} | filas={len(macro_df)} | sha256={sha256_archivo(ruta_macro)}")
-
-    panel_df = construir_panel(bcrp_df, mor_df, tasas_df)
-    ruta_panel = PROCESADOS_DIR / "datos_procesados_panel.csv"
-    panel_df.to_csv(ruta_panel, index=False, encoding="utf-8")
-    logger.info(f"Exportado {ruta_panel.name} | filas={len(panel_df)} | sha256={sha256_archivo(ruta_panel)}")
-    logger.info("Fin Script 03: Limpieza y Procesamiento")
+def main():
+    configurar_log()
+    logger.info("Inicio 03_limpieza_datos")
+    panel = construir_panel(cargar_bcrp(), cargar_morosidad())
+    salida = PROCESADOS / f"datos_procesados_{CODIGO_MATRICULA}.csv"
+    panel.to_csv(salida, index=False, encoding="utf-8")
+    escribir_diccionario()
+    completas = panel[["tasa_corp", "tasa_ref", "bono_10y", "morosidad"]].notna().all(axis=1).sum()
+    logger.info(f"Filas={len(panel)} | completas={completas} | columnas={panel.shape[1]}")
+    logger.info(f"Faltantes por columna: {panel.isna().sum()[lambda s: s > 0].to_dict()}")
+    logger.info(f"Atípicos marcados={panel['atipico_spread'].sum()}")
+    logger.info(f"SHA-256 {salida.name}: {hashlib.sha256(salida.read_bytes()).hexdigest()}")
 
 
 if __name__ == "__main__":
-    ejecutar_limpieza()
+    main()

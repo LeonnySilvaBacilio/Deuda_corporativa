@@ -6,9 +6,11 @@
 Script 01: Extracción de series macroeconómicas desde la API del BCRP (2010-2025).
 Descarga series diarias (año por año) y mensuales, guarda los JSON crudos sin editar
 y genera el consolidado con el código de matrícula en 'datos_crudos/'.
+Incluye las tasas activas en MN por segmento y plazo (variable dependiente del panel).
 """
 
 import csv
+import json
 import logging
 import time
 from datetime import date
@@ -33,6 +35,17 @@ SERIES_MENSUALES = {
     "tasa_referencia_m": "PD04722MM",
     "bono_10y_m": "PD31895MM",
 }
+# Tasas activas promedio de las empresas bancarias en MN (TEA), por segmento y plazo.
+# Se publican desde agosto de 2010: 6 series x 185 meses = 1 110 observaciones.
+SERIES_CORPORATIVAS = {
+    "tasa_corporativos_hasta360": "PN07801NM",
+    "tasa_grandes_hasta360": "PN07802NM",
+    "tasa_medianas_hasta360": "PN07803NM",
+    "tasa_corporativos_mas360": "PN07804NM",
+    "tasa_grandes_mas360": "PN07805NM",
+    "tasa_medianas_mas360": "PN07806NM",
+}
+MINIMO_OBSERVACIONES = 1000
 
 BASE_API = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api"
 NOMBRE_ESTUDIANTE = "Leonny Yuveli Silva Bacilio"
@@ -98,7 +111,9 @@ def pedir_datos(sesion: requests.Session, codigo: str, tramo: str, etiqueta: str
     archivo_crudo.write_text(respuesta.text, encoding="utf-8")
 
     respuesta.raise_for_status()
-    datos_json = respuesta.json()
+    # La API puede anteponer caracteres al JSON: se lee desde la primera llave.
+    texto = respuesta.content.decode("utf-8-sig", errors="replace")
+    datos_json, _ = json.JSONDecoder(strict=False).raw_decode(texto[max(texto.find("{"), 0):])
     n_periodos = len(datos_json.get("periods") or [])
 
     logger.info(
@@ -157,14 +172,23 @@ def ejecutar_extraccion() -> Path:
 
     logger.info("=== EXTRACCIÓN DE SERIES MENSUALES ===")
     tramo_mensual = f"{ANIO_INICIO}-1/{ANIO_FIN}-12"
-    for variable, codigo in SERIES_MENSUALES.items():
+    for variable, codigo in {**SERIES_MENSUALES, **SERIES_CORPORATIVAS}.items():
         try:
             datos = pedir_datos(sesion, codigo, tramo_mensual, "mensual")
             procesar_datos(variable, codigo, "mensual", datos, filas)
         except Exception as exc:
             logger.error(f"Fallo en {variable} ({codigo}) tramo={tramo_mensual}: {exc}")
 
-    archivo_consolidado = CRUDOS / f"datos_crudos_bcrp_{CODIGO_MATRICULA}.csv"
+    # Control del tamaño mínimo (numeral 2.4.1): solo valores publicados, sin "n.d."
+    n_corp = sum(
+        1 for fila in filas
+        if fila[1] in SERIES_CORPORATIVAS and fila[4] not in (None, "", "n.d.")
+    )
+    logger.info(f"Observaciones del panel (segmento-plazo x mes) = {n_corp}")
+    if n_corp < MINIMO_OBSERVACIONES:
+        logger.warning(f"Menos de {MINIMO_OBSERVACIONES} observaciones: revise las series corporativas")
+
+    archivo_consolidado = CRUDOS / f"datos_crudos_{CODIGO_MATRICULA}.csv"
     with open(archivo_consolidado, "w", newline="", encoding="utf-8") as f:
         escritor = csv.writer(f)
         escritor.writerow(
